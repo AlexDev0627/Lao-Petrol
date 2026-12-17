@@ -1,0 +1,78 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About Us",
+    "services": "Services",
+    "safety": "Safety (SIHO)",
+    "contact": "Contact"
+  },
+  "hero": {
+    "headline": "Operational Capacity and Integrated Solutions for the Energy Sector",
+    "subheadline": "Technical execution, specialized vacuum fleet, equipment procurement and industrial supply with international standards.",
+    "ctaPrimary": "Request Quote / Tender",
+    "ctaSecondary": "View Services"
+  },
+  "about": {
+    "title": "Corporate Strength and Technical Reach",
+    "description": "Based in Caracas with national and international deployment capacity, LAO PETROL 13, C.A. provides comprehensive support to public and private operators across all phases of maintenance, logistics and industrial procurement.",
+    "highlights": [
+      "Compliance with SIHO standards and environmental remediation",
+      "Own fleet and rental of high/low pressure vacuum equipment",
+      "Capacity to participate in tenders and strategic alliances"
+    ]
+  },
+  "services": {
+    "title": "Our Services",
+    "subtitle": "Integrated solutions for every phase of your project",
+    "items": [
+      {
+        "id": 1,
+        "title": "Industrial Engineering and Maintenance",
+        "summary": "Construction, assembly and maintenance of pipelines, gas pipelines, tanks and plants. Welding, sandblasting, corrosion control and plant shutdowns."
+      },
+      {
+        "id": 2,
+        "title": "Fluid Handling and Vacuum Services",
+        "summary": "Suction, transfer, transport and treatment of crude oil, produced water and sludge with tanker fleet and vacuum units. Environmental remediation and clearing."
+      },
+      {
+        "id": 3,
+        "title": "Heavy Transport and Logistics",
+        "summary": "Mobilization of oversized cargo, tubulars (casing/tubing), industrial/potable water and transfer of technical personnel to field."
+      },
+      {
+        "id": 4,
+        "title": "Procurement and Specialized Supplies",
+        "summary": "Supply and rental of drilling rigs, pumps, valves, SCADA systems, heavy machinery spare parts and chemical reagents."
+      },
+      {
+        "id": 5,
+        "title": "Civil and Electrical Works",
+        "summary": "Drilling site preparation, access roads, well pads and medium/high voltage electrical networks."
+      },
+      {
+        "id": 6,
+        "title": "Uniforms and PPE Equipment (SIHO)",
+        "summary": "Manufacturing and wholesale/retail supply of coveralls, operational uniforms, safety footwear and personal protective equipment."
+      }
+    ]
+  },
+  "cta": {
+    "headline": "Do you need a reliable provider for your next project or tender?",
+    "button": "Contact Operations"
+  },
+  "partners": {
+    "title": "Strategic Partners and Clients",
+    "subtitle": "Companies that back our operational capacity"
+  },
+  "footer": {
+    "legal": "LAO PETROL 13, C.A. — All rights reserved.",
+    "address": "Torre El Rosal, Floor 6, Office 6, Chacao, Caracas, Venezuela.",
+    "coverage": "Coverage: National and International"
+  },
+  "language": {
+    "es": "ES",
+    "en": "EN",
+    "label": "Language"
+  }
+}

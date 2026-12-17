@@ -1,0 +1,78 @@
+{
+  "nav": {
+    "home": "Inicio",
+    "about": "Nosotros",
+    "services": "Servicios",
+    "safety": "Seguridad (SIHO)",
+    "contact": "Contacto"
+  },
+  "hero": {
+    "headline": "Capacidad Operativa y Soluciones Integrales para el Sector Energético",
+    "subheadline": "Ejecución técnica, flota especializada vacuum, procura de equipos y dotación industrial con estándares internacionales.",
+    "ctaPrimary": "Solicitar Cotización / Licitación",
+    "ctaSecondary": "Ver Servicios"
+  },
+  "about": {
+    "title": "Solidez Corporativa y Alcance Técnico",
+    "description": "Con sede en Caracas y capacidad de despliegue nacional e internacional, LAO PETROL 13, C.A. ofrece respaldo integral a operadoras públicas y privadas en todas las fases de mantenimiento, logística y procura industrial.",
+    "highlights": [
+      "Cumplimiento de normas SIHO y remediación ambiental",
+      "Flota propia y alquiler de equipos vacuum de alta/baja presión",
+      "Capacidad de participación en licitaciones y alianzas estratégicas"
+    ]
+  },
+  "services": {
+    "title": "Nuestros Servicios",
+    "subtitle": "Soluciones integrales para cada fase de su proyecto",
+    "items": [
+      {
+        "id": 1,
+        "title": "Ingeniería y Mantenimiento Industrial",
+        "summary": "Construcción, montaje y mantenimiento de oleoductos, gasoductos, tanques y plantas. Soldadura, sandblasting, control de corrosión y paradas de planta."
+      },
+      {
+        "id": 2,
+        "title": "Manejo de Fluidos y Servicios Vacuum",
+        "summary": "Succión, trasiego, transporte y saneamiento de crudo, aguas de producción y lodos con flota cisterna y unidades vacuum. Remediación ambiental y desmalezado."
+      },
+      {
+        "id": 3,
+        "title": "Transporte Pesado y Logística",
+        "summary": "Movilización de carga sobredimensionada, tubulares (casing/tubing), agua industrial/potable y traslado de personal técnico a campo."
+      },
+      {
+        "id": 4,
+        "title": "Procura e Insumos Especializados",
+        "summary": "Suministro y alquiler de taladros, bombas, válvulas, sistemas SCADA, repuestos de maquinaria pesada y reactivos químicos."
+      },
+      {
+        "id": 5,
+        "title": "Obras Civiles y Eléctricas",
+        "summary": "Preparación de localizaciones de perforación, vías de acceso, contrapozos y redes eléctricas de media y alta tensión."
+      },
+      {
+        "id": 6,
+        "title": "Uniformes y Equipos EPP (SIHO)",
+        "summary": "Confección y suministro al mayor y detal de bragas, uniformes operativos, calzado de seguridad e implementos de protección personal."
+      }
+    ]
+  },
+  "cta": {
+    "headline": "¿Requiere un proveedor confiable para su próximo proyecto o licitación?",
+    "button": "Contactar a Operaciones"
+  },
+  "partners": {
+    "title": "Aliados Estratégicos y Clientes",
+    "subtitle": "Empresas que respaldan nuestra capacidad operativa"
+  },
+  "footer": {
+    "legal": "LAO PETROL 13, C.A. — Todos los derechos reservados.",
+    "address": "Torre El Rosal, Piso 6, Of. 6, Chacao, Caracas, Venezuela.",
+    "coverage": "Cobertura: Nacional e Internacional"
+  },
+  "language": {
+    "es": "ES",
+    "en": "EN",
+    "label": "Idioma"
+  }
+}
