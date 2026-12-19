@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@200;300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
 @theme {
@@ -13,6 +12,7 @@
 
   --font-heading: "Archivo", system-ui, sans-serif;
   --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -57,10 +57,6 @@
 
   p {
     text-wrap: pretty;
-  }
-
-  .tabular-nums {
-    font-variant-numeric: tabular-nums lining-nums;
   }
 
   ::selection {
@@ -114,6 +110,10 @@
 }
 
 @layer utilities {
+  .tabular-nums {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
   .animate-marquee {
     animation: marquee 35s linear infinite;
   }
