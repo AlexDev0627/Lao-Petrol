@@ -169,5 +169,13 @@
       "OIL AND GAS",
       "VACUUM SERVICES"
     ]
+  },
+  "stats": {
+    "items": [
+      { "target": 15, "suffix": "+", "prefix": "", "label": "Years Experience" },
+      { "target": 42, "suffix": "+", "prefix": "", "label": "Operational Fleet" },
+      { "target": 380, "suffix": "+", "prefix": "", "label": "Executed Dispatches" },
+      { "target": 8, "suffix": "", "prefix": "", "label": "Basins Covered" }
+    ]
   }
 }

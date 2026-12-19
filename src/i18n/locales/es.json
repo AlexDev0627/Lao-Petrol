@@ -169,5 +169,13 @@
       "PETRÓLEO Y GAS",
       "SERVICIOS VACUUM"
     ]
+  },
+  "stats": {
+    "items": [
+      { "target": 15, "suffix": "+", "prefix": "", "label": "Años de experiencia" },
+      { "target": 42, "suffix": "+", "prefix": "", "label": "Flota operativa" },
+      { "target": 380, "suffix": "+", "prefix": "", "label": "Despachos ejecutados" },
+      { "target": 8, "suffix": "", "prefix": "", "label": "Cuencas cubiertas" }
+    ]
   }
 }

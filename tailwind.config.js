@@ -20,8 +20,8 @@ export default {
         },
       },
       fontFamily: {
-        heading: ['Space Grotesk', 'sans-serif'],
-        body: ['Inter', 'sans-serif'],
+        heading: ['"Mona Sans Variable"', '"Mona Sans Fallback"', 'sans-serif'],
+        body: ['"Mona Sans Variable"', '"Mona Sans Fallback"', 'sans-serif'],
       },
     },
   },

@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wght@0,200..900;1,200..900&family=Mona+Sans:ital,wght@0,200..900;1,200..900&display=swap');
 
 @theme {
   --color-primary: #0B192C;
@@ -12,8 +12,8 @@
   --color-text-primary: #111827;
   --color-text-secondary: #4B5563;
 
-  --font-heading: "Montserrat", sans-serif;
-  --font-body: "Inter", sans-serif;
+  --font-heading: "Mona Sans Variable", "Mona Sans Fallback", sans-serif;
+  --font-body: "Mona Sans Variable", "Mona Sans Fallback", sans-serif;
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
@@ -25,11 +25,11 @@
   }
 
   body {
-    @apply font-body text-text-primary bg-background antialiased overflow-x-hidden;
+    @apply font-body font-light text-text-primary bg-background antialiased overflow-x-hidden;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-heading font-semibold text-text-primary;
+    @apply font-heading font-medium text-text-primary;
   }
 
   ::selection {

@@ -13,7 +13,7 @@ onMounted(() => {
     smoother = ScrollSmoother.create({
       wrapper: '#smooth-wrapper',
       content: '#smooth-content',
-      smooth: 1.5, // Smoothness factor (higher = smoother but more lag)
+      smooth: 0.7, // Smoothness factor (higher = smoother but more lag)
       effects: true, // Enable parallax effects
     })
   }, 100)
