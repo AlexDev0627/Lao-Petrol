@@ -16,6 +16,7 @@ const icons: Record<string, string> = {
   building: `<svg class="w-8 h-8 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.5 21l1.5-5.25M21 12a9 9 0 00-9-9 9.75 9.75 0 00-6.74 2.74L3 8" /></svg>`,
   shirt: `<svg class="w-8 h-8 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" /></svg>`,
   tools: `<svg class="w-8 h-8 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>`,
+  'arrow-right': `<svg class="w-8 h-8 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>`,
 }
 
 function getIcon(name: string) {
@@ -24,5 +25,5 @@ function getIcon(name: string) {
 </script>
 
 <template>
-  <span v-html="getIcon(props.name)" :class="props.class" />
+  <span v-html="getIcon(props.name)" :class="['inline-flex items-center justify-center [&>svg]:w-full [&>svg]:h-full [&>svg]:text-current', props.class]" />
 </template>

@@ -4,20 +4,10 @@ import Section from '@/components/ui/Section.vue'
 import Container from '@/components/ui/Container.vue'
 import Button from '@/components/ui/Button.vue'
 import AnimatedSection from '@/components/ui/AnimatedSection.vue'
+import { useSmoothScroll } from '@/composables/useSmoothScroll'
 
 const { t } = useI18n()
-
-function scrollToContact() {
-  const element = document.getElementById('contacto')
-  if (element) {
-    const navbarHeight = 80
-    const elementPosition = element.getBoundingClientRect().top + window.scrollY
-    window.scrollTo({
-      top: elementPosition - navbarHeight,
-      behavior: 'smooth',
-    })
-  }
-}
+const { scrollToSection } = useSmoothScroll()
 </script>
 
 <template>
@@ -28,17 +18,29 @@ function scrollToContact() {
     <Container>
       <AnimatedSection variant="fade-up" :delay="0" :duration="700" tag="div">
         <div class="relative text-center max-w-3xl mx-auto">
-          <h2 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-6">
+          <h2 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4">
             {{ t('cta.headline') }}
           </h2>
-          <Button
-            variant="secondary"
-            size="lg"
-            @click="scrollToContact"
-            class="w-full sm:w-auto"
-          >
-            {{ t('cta.button') }}
-          </Button>
+          <p class="text-lg sm:text-xl text-white/80 mb-8 max-w-2xl mx-auto leading-relaxed">
+            {{ t('cta.subheadline') }}
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <Button
+              size="lg"
+              @click="scrollToSection('#contacto')"
+              class="w-full sm:w-auto shadow-2xl hover:shadow-orange-500/20 transition-all duration-300 font-semibold"
+            >
+              {{ t('cta.buttonPrimary') }}
+            </Button>
+            <Button
+              variant="secondary"
+              size="lg"
+              @click="scrollToSection('#servicios')"
+              class="w-full sm:w-auto shadow-xl hover:bg-white/20 transition-all duration-300 backdrop-blur-md border-white/30 text-white font-semibold"
+            >
+              {{ t('cta.buttonSecondary') }}
+            </Button>
+          </div>
         </div>
       </AnimatedSection>
     </Container>

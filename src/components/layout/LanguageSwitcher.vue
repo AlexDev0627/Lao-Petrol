@@ -15,7 +15,7 @@ function switchLocale(locale: 'es' | 'en') {
   setLocale(locale)
   currentLocale.value = locale
   isOpen.value = false
-  window.location.reload() // Fuerza recarga para actualizar el contenido de componentes reactivos
+  // Ya no recargamos la página, setLocale actualiza el estado reactivo de i18n
 }
 
 function toggleDropdown() {

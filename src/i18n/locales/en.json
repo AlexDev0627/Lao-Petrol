@@ -28,38 +28,46 @@
       {
         "id": 1,
         "title": "Industrial Engineering and Maintenance",
-        "summary": "Construction, assembly and maintenance of pipelines, gas pipelines, tanks and plants. Welding, sandblasting, corrosion control and plant shutdowns."
+        "summary": "Construction, assembly and maintenance of pipelines, gas pipelines, tanks and plants. Welding, sandblasting, corrosion control and plant shutdowns.",
+        "image": "/assets/images/services/maquinaria.jpg"
       },
       {
         "id": 2,
         "title": "Fluid Handling and Vacuum Services",
-        "summary": "Suction, transfer, transport and treatment of crude oil, produced water and sludge with tanker fleet and vacuum units. Environmental remediation and clearing."
+        "summary": "Suction, transfer, transport and treatment of crude oil, produced water and sludge with tanker fleet and vacuum units. Environmental remediation and clearing.",
+        "image": "/assets/images/services/vacuum-truck-howo-pdvsa.webp"
       },
       {
         "id": 3,
         "title": "Heavy Transport and Logistics",
-        "summary": "Mobilization of oversized cargo, tubulars (casing/tubing), industrial/potable water and transfer of technical personnel to field."
+        "summary": "Mobilization of oversized cargo, tubulars (casing/tubing), industrial/potable water and transfer of technical personnel to field.",
+        "image": "/assets/images/services/transport.jpg"
       },
       {
         "id": 4,
         "title": "Procurement and Specialized Supplies",
-        "summary": "Supply and rental of drilling rigs, pumps, valves, SCADA systems, heavy machinery spare parts and chemical reagents."
+        "summary": "Supply and rental of drilling rigs, pumps, valves, SCADA systems, heavy machinery spare parts and chemical reagents.",
+        "image": "/assets/images/services/valvulas.webp"
       },
       {
         "id": 5,
         "title": "Civil and Electrical Works",
-        "summary": "Drilling site preparation, access roads, well pads and medium/high voltage electrical networks."
+        "summary": "Drilling site preparation, access roads, well pads and medium/high voltage electrical networks.",
+        "image": "/assets/images/services/equipo.jfif"
       },
       {
         "id": 6,
         "title": "Uniforms and PPE Equipment (SIHO)",
-        "summary": "Manufacturing and wholesale/retail supply of coveralls, operational uniforms, safety footwear and personal protective equipment."
+        "summary": "Manufacturing and wholesale/retail supply of coveralls, operational uniforms, safety footwear and personal protective equipment.",
+        "image": "/assets/images/services/maintenance.webp"
       }
     ]
   },
   "cta": {
     "headline": "Do you need a reliable provider for your next project or tender?",
-    "button": "Contact Operations"
+    "subheadline": "Response in <24h · National & international coverage · Active SIHO certification",
+    "buttonPrimary": "Request Quote / Tender",
+    "buttonSecondary": "View Services"
   },
   "partners": {
     "title": "Strategic Partners and Clients",
@@ -70,9 +78,96 @@
     "address": "Torre El Rosal, Floor 6, Office 6, Chacao, Caracas, Venezuela.",
     "coverage": "Coverage: National and International"
   },
+  "location": {
+    "badge": "Our Location",
+    "title": "Find Us in Caracas",
+    "subtitle": "Our headquarters is strategically located in the financial heart of Caracas, with national and international deployment capacity to serve your energy projects.",
+    "mapTitle": "LAO PETROL 13, C.A. location map - Torre El Rosal, Caracas",
+    "ctaPrimary": "Request Quote / Tender",
+    "ctaSecondary": "View Services"
+  },
+  "contact": {
+    "hero": {
+      "badge": "Direct Contact",
+      "title": "Let's Talk About Your Project",
+      "subtitle": "Our operations team is ready to assist you. Fill out the form or contact us directly via WhatsApp for immediate response."
+    },
+    "info": {
+      "title": "Contact Information",
+      "description": "Multiple channels to serve you with the speed and professionalism your project demands.",
+      "address": {
+        "title": "Main Office",
+        "detail": "Torre El Rosal, Floor 6, Office 6, Chacao, Caracas, Venezuela"
+      },
+      "phone": {
+        "title": "Phone Numbers",
+        "landline": "+58 212 555 0123",
+        "mobile": "+58 414 555 0123"
+      },
+      "email": {
+        "title": "Email Addresses",
+        "operations": "operations@laopetrol.com",
+        "commercial": "commercial@laopetrol.com",
+        "hr": "hr@laopetrol.com"
+      },
+      "hours": {
+        "title": "Business Hours",
+        "weekdays": "Monday - Friday: 8:00 AM - 5:00 PM",
+        "saturday": "Saturdays: 8:00 AM - 12:00 PM",
+        "sunday": "Sundays: Closed",
+        "emergency": "24/7 Emergencies: +58 414 555 0123"
+      },
+      "whatsapp": {
+        "title": "Direct WhatsApp",
+        "description": "Immediate response for quotes and operational emergencies",
+        "button": "Open WhatsApp"
+      }
+    },
+    "form": {
+      "title": "Send Us a Message",
+      "fields": {
+        "name": "Full Name",
+        "email": "Email Address",
+        "company": "Company / Organization",
+        "phone": "Phone Number",
+        "subject": "Subject",
+        "message": "Message"
+      },
+      "errors": {
+        "required": "This field is required",
+        "email": "Please enter a valid email address"
+      },
+      "submit": "Send Message",
+      "submitting": "Sending...",
+      "successMessage": "Message sent successfully! We'll respond within 24 hours.",
+      "errorMessage": "Failed to send message. Please try again or contact us via WhatsApp."
+    },
+    "map": {
+      "title": "LAO PETROL 13, C.A. location map - Torre El Rosal, Caracas"
+    },
+    "backToHome": "Back to Home"
+  },
   "language": {
     "es": "ES",
     "en": "EN",
     "label": "Language"
+  },
+  "metrics": {
+    "items": [
+      { "value": "100%", "label": "SIHO Regulatory Compliance" },
+      { "value": "6", "label": "Operational Divisions" },
+      { "value": "24/7", "label": "Fleet Availability" },
+      { "value": "NATIONWIDE", "label": "Basin Coverage" }
+    ],
+    "marqueeItems": [
+      "ORINOCO OIL BELT",
+      "LAKE MARACAIBO BASIN",
+      "EASTERN REGION (ANZOÁTEGUI / MONAGAS)",
+      "PARAGUANÁ",
+      "EL PALITO",
+      "CARACAS",
+      "OIL AND GAS",
+      "VACUUM SERVICES"
+    ]
   }
 }

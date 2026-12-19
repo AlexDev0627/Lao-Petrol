@@ -28,38 +28,46 @@
       {
         "id": 1,
         "title": "Ingeniería y Mantenimiento Industrial",
-        "summary": "Construcción, montaje y mantenimiento de oleoductos, gasoductos, tanques y plantas. Soldadura, sandblasting, control de corrosión y paradas de planta."
+        "summary": "Construcción, montaje y mantenimiento de oleoductos, gasoductos, tanques y plantas. Soldadura, sandblasting, control de corrosión y paradas de planta.",
+        "image": "/assets/images/services/maquinaria.jpg"
       },
       {
         "id": 2,
         "title": "Manejo de Fluidos y Servicios Vacuum",
-        "summary": "Succión, trasiego, transporte y saneamiento de crudo, aguas de producción y lodos con flota cisterna y unidades vacuum. Remediación ambiental y desmalezado."
+        "summary": "Succión, trasiego, transporte y saneamiento de crudo, aguas de producción y lodos con flota cisterna y unidades vacuum. Remediación ambiental y desmalezado.",
+        "image": "/assets/images/services/vacuum-truck-howo-pdvsa.webp"
       },
       {
         "id": 3,
         "title": "Transporte Pesado y Logística",
-        "summary": "Movilización de carga sobredimensionada, tubulares (casing/tubing), agua industrial/potable y traslado de personal técnico a campo."
+        "summary": "Movilización de carga sobredimensionada, tubulares (casing/tubing), agua industrial/potable y traslado de personal técnico a campo.",
+        "image": "/assets/images/services/transport.jpg"
       },
       {
         "id": 4,
         "title": "Procura e Insumos Especializados",
-        "summary": "Suministro y alquiler de taladros, bombas, válvulas, sistemas SCADA, repuestos de maquinaria pesada y reactivos químicos."
+        "summary": "Suministro y alquiler de taladros, bombas, válvulas, sistemas SCADA, repuestos de maquinaria pesada y reactivos químicos.",
+        "image": "/assets/images/services/valvulas.webp"
       },
       {
         "id": 5,
         "title": "Obras Civiles y Eléctricas",
-        "summary": "Preparación de localizaciones de perforación, vías de acceso, contrapozos y redes eléctricas de media y alta tensión."
+        "summary": "Preparación de localizaciones de perforación, vías de acceso, contrapozos y redes eléctricas de media y alta tensión.",
+        "image": "/assets/images/services/equipo.jfif"
       },
       {
         "id": 6,
         "title": "Uniformes y Equipos EPP (SIHO)",
-        "summary": "Confección y suministro al mayor y detal de bragas, uniformes operativos, calzado de seguridad e implementos de protección personal."
+        "summary": "Confección y suministro al mayor y detal de bragas, uniformes operativos, calzado de seguridad e implementos de protección personal.",
+        "image": "/assets/images/services/maintenance.webp"
       }
     ]
   },
   "cta": {
     "headline": "¿Requiere un proveedor confiable para su próximo proyecto o licitación?",
-    "button": "Contactar a Operaciones"
+    "subheadline": "Respuesta en <24h · Cobertura nacional e internacional · Certificación SIHO vigente",
+    "buttonPrimary": "Solicitar Cotización / Licitación",
+    "buttonSecondary": "Ver Servicios"
   },
   "partners": {
     "title": "Aliados Estratégicos y Clientes",
@@ -70,9 +78,96 @@
     "address": "Torre El Rosal, Piso 6, Of. 6, Chacao, Caracas, Venezuela.",
     "coverage": "Cobertura: Nacional e Internacional"
   },
+  "location": {
+    "badge": "Nuestra Ubicación",
+    "title": "Ubícanos en Caracas",
+    "subtitle": "Nuestra sede principal está estratégicamente ubicada en el corazón financiero de Caracas, con capacidad de despliegue nacional e internacional para atender tus proyectos energéticos.",
+    "mapTitle": "Mapa de ubicación LAO PETROL 13, C.A. - Torre El Rosal, Caracas",
+    "ctaPrimary": "Solicitar Cotización / Licitación",
+    "ctaSecondary": "Ver Servicios"
+  },
+  "contact": {
+    "hero": {
+      "badge": "Contacto Directo",
+      "title": "Hablemos de su Proyecto",
+      "subtitle": "Nuestro equipo de operaciones está listo para atender su consulta. Complete el formulario o contáctenos directamente por WhatsApp para respuesta inmediata."
+    },
+    "info": {
+      "title": "Información de Contacto",
+      "description": "Múltiples canales para atenderle con la rapidez y profesionalismo que su proyecto requiere.",
+      "address": {
+        "title": "Oficina Principal",
+        "detail": "Torre El Rosal, Piso 6, Of. 6, Chacao, Caracas, Venezuela"
+      },
+      "phone": {
+        "title": "Teléfonos",
+        "landline": "+58 212 555 0123",
+        "mobile": "+58 414 555 0123"
+      },
+      "email": {
+        "title": "Correos Electrónicos",
+        "operations": "operaciones@laopetrol.com",
+        "commercial": "comercial@laopetrol.com",
+        "hr": "rrhh@laopetrol.com"
+      },
+      "hours": {
+        "title": "Horario de Atención",
+        "weekdays": "Lunes - Viernes: 8:00 AM - 5:00 PM",
+        "saturday": "Sábados: 8:00 AM - 12:00 PM",
+        "sunday": "Domingos: Cerrado",
+        "emergency": "Emergencias 24/7: +58 414 555 0123"
+      },
+      "whatsapp": {
+        "title": "WhatsApp Directo",
+        "description": "Respuesta inmediata para cotizaciones y emergencias operativas",
+        "button": "Abrir WhatsApp"
+      }
+    },
+    "form": {
+      "title": "Envíenos un Mensaje",
+      "fields": {
+        "name": "Nombre Completo",
+        "email": "Correo Electrónico",
+        "company": "Empresa / Organización",
+        "phone": "Teléfono",
+        "subject": "Asunto",
+        "message": "Mensaje"
+      },
+      "errors": {
+        "required": "Este campo es obligatorio",
+        "email": "Ingrese un correo electrónico válido"
+      },
+      "submit": "Enviar Mensaje",
+      "submitting": "Enviando...",
+      "successMessage": "¡Mensaje enviado correctamente! Le responderemos en menos de 24 horas.",
+      "errorMessage": "Error al enviar el mensaje. Intente nuevamente o contáctenos por WhatsApp."
+    },
+    "map": {
+      "title": "Mapa de ubicación LAO PETROL 13, C.A. - Torre El Rosal, Caracas"
+    },
+    "backToHome": "Volver al Inicio"
+  },
   "language": {
     "es": "ES",
     "en": "EN",
     "label": "Idioma"
+  },
+  "metrics": {
+    "items": [
+      { "value": "100%", "label": "Cumplimiento Normativo SIHO" },
+      { "value": "6", "label": "Divisiones Operativas" },
+      { "value": "24/7", "label": "Disponibilidad de Flota" },
+      { "value": "NACIONAL", "label": "Cobertura en Cuencas" }
+    ],
+    "marqueeItems": [
+      "FAJA PETROLÍFERA DEL ORINOCO",
+      "CUENCA DEL LAGO DE MARACAIBO",
+      "ORIENTE (ANZOÁTEGUI / MONAGAS)",
+      "PARAGUANÁ",
+      "EL PALITO",
+      "CARACAS",
+      "PETRÓLEO Y GAS",
+      "SERVICIOS VACUUM"
+    ]
   }
 }

@@ -1,18 +1,22 @@
 @import "tailwindcss";
 
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
 
 @theme {
   --color-primary: #0B192C;
   --color-primary-light: #1E3A5F;
   --color-accent: #F97316;
+  --color-gold: #C5A059;
   --color-background: #FFFFFF;
   --color-surface: #F3F4F6;
   --color-text-primary: #111827;
   --color-text-secondary: #4B5563;
 
-  --font-heading: "Space Grotesk", sans-serif;
+  --font-heading: "Montserrat", sans-serif;
   --font-body: "Inter", sans-serif;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 @layer base {
@@ -67,11 +71,27 @@
   }
 }
 
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
 @layer utilities {
   .animate-marquee {
     animation: marquee 35s linear infinite;
   }
   .animate-marquee:hover {
+    animation-play-state: paused;
+  }
+  .animate-marquee-scroll {
+    animation: marquee-scroll var(--duration, 40s) linear infinite;
+    will-change: transform;
+  }
+  .animate-marquee-scroll.paused {
     animation-play-state: paused;
   }
 
@@ -90,13 +110,13 @@
     background: rgba(255, 255, 255, 0.95);
     border: 1px solid rgba(11, 25, 44, 0.08);
     box-shadow: 0 10px 30px -10px rgba(11, 25, 44, 0.05);
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.4s var(--ease-out);
   }
 
   .industrial-card:hover {
-    border-color: rgba(249, 115, 22, 0.4);
-    box-shadow: 0 20px 40px -15px rgba(249, 115, 22, 0.15);
-    transform: translateY(-4px);
+    border-color: rgba(197, 160, 89, 0.4);
+    box-shadow: 0 20px 40px -15px rgba(11, 25, 44, 0.1);
+    transform: translateY(-6px);
   }
 
   .industrial-badge {
