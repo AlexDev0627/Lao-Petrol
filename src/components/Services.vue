@@ -24,6 +24,7 @@ const activeIndex = ref(0)
 const scrollProgress = ref(0)
 
 let ctx: gsap.Context | null = null
+let refreshTimer: ReturnType<typeof setTimeout> | null = null
 
 onMounted(async () => {
   await nextTick()
@@ -31,16 +32,18 @@ onMounted(async () => {
 
   const cards = cardsRef.value
   const count = cards.length
-  const scrollPerCard = 100
+  const scrollPerCard = 90
 
   ctx = gsap.context(() => {
+    // Estado inicial: la primera visible arriba, las demás abajo listas para apilarse encima
     cards.forEach((card, i) => {
       gsap.set(card, {
-        opacity: i === 0 ? 1 : 0,
-        y: i === 0 ? 0 : 40,
-        scale: i === 0 ? 1 : 0.96,
-        pointerEvents: i === 0 ? 'auto' : 'none',
-        zIndex: count - i,
+        yPercent: i === 0 ? 0 : 115,
+        y: 0,
+        scale: 1,
+        opacity: 1,
+        zIndex: i + 1,
+        transformOrigin: 'top center',
       })
     })
 
@@ -72,70 +75,75 @@ onMounted(async () => {
       },
     })
 
-    // Parallax sencillo en la grilla de fondo
+    // Parallax suave en la grilla de fondo
     if (bgGridRef.value) {
       tl.to(bgGridRef.value, { y: -80, ease: 'none', duration: count - 1 }, 0)
     }
 
+    // Cada card sube desde abajo y empuja visualmente hacia atrás a las anteriores
     for (let i = 1; i < count; i++) {
-      const prev = cards[i - 1]
       const curr = cards[i]
       const pos = i - 1
 
+      // La nueva card sube a apilarse encima
       tl.to(
-        prev,
-        {
-          opacity: 0,
-          y: -40,
-          scale: 0.96,
-          pointerEvents: 'none',
-          duration: 1,
-          ease: 'power2.inOut',
-        },
-        pos
-      ).to(
         curr,
         {
-          opacity: 1,
+          yPercent: 0,
           y: 0,
-          scale: 1,
-          pointerEvents: 'auto',
           duration: 1,
-          ease: 'power2.inOut',
+          ease: 'none',
         },
         pos
       )
+
+      // Las cards anteriores retroceden y dejan visible su borde superior
+      for (let j = 0; j < i; j++) {
+        const depth = i - j
+        tl.to(
+          cards[j],
+          {
+            scale: Math.max(0.86, 1 - depth * 0.04),
+            y: -depth * 20,
+            opacity: Math.max(0.45, 1 - depth * 0.16),
+            duration: 1,
+            ease: 'none',
+          },
+          pos
+        )
+      }
     }
   }, pinContainerRef.value)
 
-  ScrollTrigger.refresh()
+  refreshTimer = setTimeout(() => {
+    ScrollTrigger.refresh()
+  }, 150)
 })
 
 onUnmounted(() => {
+  if (refreshTimer) clearTimeout(refreshTimer)
   ctx?.revert()
 })
 </script>
 
 <template>
-  <Section id="servicios" background="default" class="relative">
+  <Section id="servicios" background="default" class="relative z-10">
     <div
       ref="pinContainerRef"
       class="relative w-full min-h-screen lg:h-screen flex items-center overflow-hidden py-16 lg:py-0"
     >
-      <!-- Fondo animado sencillo (GPU) -->
+      <!-- Fondo animado (GPU) -->
       <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
-        <!-- Grilla con parallax -->
         <div
           ref="bgGridRef"
           class="absolute -inset-y-24 inset-x-0 bg-industrial-grid opacity-80 will-change-transform"
         />
-        <!-- Línea de escaneo -->
         <div
           class="scanline absolute left-0 right-0 h-px bg-gradient-to-r from-transparent via-accent/40 to-transparent"
         />
       </div>
 
-      <!-- Glow ambiental sutil de fondo -->
+      <!-- Glow ambiental -->
       <div
         aria-hidden="true"
         class="pointer-events-none absolute -top-24 -right-24 w-[520px] h-[520px] rounded-full bg-accent/10 blur-[120px]"
@@ -150,7 +158,6 @@ onUnmounted(() => {
           <!-- LEFT: Información fija -->
           <aside class="flex flex-col justify-center">
             <div class="max-w-lg">
-              <!-- Badge técnico -->
               <div
                 class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-accent/25 bg-accent/5 backdrop-blur-sm mb-7"
               >
@@ -165,25 +172,21 @@ onUnmounted(() => {
                 </span>
               </div>
 
-              <!-- Título principal -->
               <h2
                 class="font-heading font-bold text-4xl sm:text-5xl lg:text-6xl text-primary leading-[1.06] tracking-tight mb-6"
               >
                 {{ t('services.title') }}
               </h2>
 
-              <!-- Subtítulo -->
               <p class="text-base sm:text-lg lg:text-xl text-text-secondary leading-relaxed mb-10 max-w-lg">
                 {{ t('services.subtitle') }}
               </p>
 
-              <!-- Separador con acento -->
               <div class="flex items-center gap-3 mb-8">
                 <div class="w-12 h-0.5 bg-accent" />
                 <div class="w-24 h-px bg-text-secondary/20" />
               </div>
 
-              <!-- Panel de contador + pasos -->
               <div class="flex flex-wrap items-end justify-between gap-6 max-w-md">
                 <div class="flex items-baseline gap-2.5 font-mono tabular-nums">
                   <span class="text-4xl sm:text-5xl font-heading font-bold text-primary leading-none">
@@ -198,7 +201,6 @@ onUnmounted(() => {
                   </span>
                 </div>
 
-                <!-- Indicador de puntos / pasos -->
                 <div class="flex items-center gap-2 pb-1">
                   <span
                     v-for="(service, idx) in currentServices"
@@ -215,7 +217,6 @@ onUnmounted(() => {
                 </div>
               </div>
 
-              <!-- Indicador de scroll sutil (se atenúa al avanzar) -->
               <div
                 class="hidden lg:flex items-center gap-3 mt-12 font-mono text-[11px] uppercase tracking-[0.2em] text-text-secondary/70 transition-opacity duration-300"
                 :class="scrollProgress > 0.08 ? 'opacity-30' : 'opacity-100'"
@@ -226,11 +227,10 @@ onUnmounted(() => {
             </div>
           </aside>
 
-          <!-- RIGHT: Escenario de cards ampliado -->
+          <!-- RIGHT: Escenario de cards apiladas -->
           <div class="relative flex items-center justify-center pr-8 sm:pr-12 lg:pr-14">
-            <!-- Marco técnico con esquinas tipo crosshair -->
             <div class="relative w-full max-w-2xl p-2 sm:p-4">
-              <!-- Esquinas decorativas -->
+              <!-- Esquinas crosshair -->
               <span
                 aria-hidden="true"
                 class="pointer-events-none absolute top-0 left-0 w-5 h-5 border-t border-l border-accent/50"
@@ -248,26 +248,27 @@ onUnmounted(() => {
                 class="pointer-events-none absolute bottom-0 right-0 w-5 h-5 border-b border-r border-accent/50"
               />
 
-              <!-- Glow detrás de la card activa -->
               <div
                 aria-hidden="true"
                 class="pointer-events-none absolute inset-6 rounded-md bg-accent/10 blur-2xl"
               />
 
-              <!-- Stack de cards -->
-              <div class="relative w-full min-h-[580px] sm:min-h-[650px] lg:min-h-[680px]">
-                <div
-                  v-for="(service, index) in currentServices"
-                  :key="service.id"
-                  ref="cardsRef"
-                  class="absolute inset-0 w-full flex items-center will-change-transform"
-                >
-                  <ServiceCard :service="service" :index="index" class="w-full" />
+              <!-- Stack de tarjetas (overflow-hidden recorta la card mientras sube; pt-12 deja espacio a las pestañas apiladas arriba) -->
+              <div class="relative w-full h-[70vh] min-h-[460px] max-h-[680px] overflow-hidden pt-12">
+                <div class="relative w-full h-full">
+                  <div
+                    v-for="(service, index) in currentServices"
+                    :key="service.id"
+                    ref="cardsRef"
+                    class="absolute inset-0 w-full h-full flex items-center justify-center will-change-transform"
+                  >
+                    <ServiceCard :service="service" :index="index" class="w-full max-h-full" />
+                  </div>
                 </div>
               </div>
             </div>
 
-            <!-- Barra de progreso vertical con nodos -->
+            <!-- Barra de progreso vertical -->
             <div class="absolute right-1 sm:right-3 top-1/2 -translate-y-1/2 flex flex-col items-center gap-3">
               <div class="relative w-[2px] h-52 sm:h-60 rounded-full bg-text-secondary/20 overflow-hidden">
                 <div
