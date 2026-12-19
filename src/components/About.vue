@@ -289,7 +289,7 @@ onUnmounted(() => {
             <!-- Título con Masked Reveal -->
             <div class="overflow-hidden mb-5 pb-1.5">
               <h2
-                class="about-title-reveal font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-primary leading-[1.08] tracking-tight will-change-transform"
+                class="about-title-reveal font-heading font-light text-3xl sm:text-4xl lg:text-5xl text-primary leading-[1.08] tracking-tight will-change-transform"
               >
                 {{ t('about.title') }}
               </h2>
