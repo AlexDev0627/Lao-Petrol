@@ -1,6 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@200;300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
-
-@import url('https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wght@0,200..900;1,200..900&family=Mona+Sans:ital,wght@0,200..900;1,200..900&display=swap');
 
 @theme {
   --color-primary: #0B192C;
@@ -12,8 +11,9 @@
   --color-text-primary: #111827;
   --color-text-secondary: #4B5563;
 
-  --font-heading: "Mona Sans Variable", "Mona Sans Fallback", sans-serif;
-  --font-body: "Mona Sans Variable", "Mona Sans Fallback", sans-serif;
+  --font-heading: "Archivo", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
@@ -21,15 +21,46 @@
 
 @layer base {
   html {
-    scroll-behavior: auto; /* Managed by GSAP ScrollSmoother */
+    scroll-behavior: auto;
+    /* Managed by GSAP ScrollSmoother */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
 
   body {
-    @apply font-body font-light text-text-primary bg-background antialiased overflow-x-hidden;
+    @apply font-body font-normal text-text-primary bg-background antialiased overflow-x-hidden;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-heading font-medium text-text-primary;
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading text-text-primary;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  h1 {
+    @apply font-semibold;
+  }
+
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-light;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums lining-nums;
   }
 
   ::selection {
@@ -66,6 +97,7 @@
   0% {
     transform: translateX(0);
   }
+
   100% {
     transform: translateX(-50%);
   }
@@ -75,6 +107,7 @@
   0% {
     transform: translateX(0);
   }
+
   100% {
     transform: translateX(-50%);
   }
@@ -84,13 +117,16 @@
   .animate-marquee {
     animation: marquee 35s linear infinite;
   }
+
   .animate-marquee:hover {
     animation-play-state: paused;
   }
+
   .animate-marquee-scroll {
     animation: marquee-scroll var(--duration, 40s) linear infinite;
     will-change: transform;
   }
+
   .animate-marquee-scroll.paused {
     animation-play-state: paused;
   }
@@ -102,7 +138,7 @@
 
   .bg-industrial-grid {
     background-image: linear-gradient(to right, rgba(249, 115, 22, 0.05) 1px, transparent 1px),
-                      linear-gradient(to bottom, rgba(249, 115, 22, 0.05) 1px, transparent 1px);
+      linear-gradient(to bottom, rgba(249, 115, 22, 0.05) 1px, transparent 1px);
     background-size: 32px 32px;
   }
 
@@ -124,10 +160,11 @@
     align-items: center;
     gap: 6px;
     padding: 4px 12px;
-    font-size: 0.75rem;
-    font-weight: 600;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 500;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.14em;
     color: #F97316;
     background: rgba(249, 115, 22, 0.1);
     border: 1px solid rgba(249, 115, 22, 0.2);
@@ -219,18 +256,36 @@
   }
 
   /* Stagger delays */
-  .stagger-1 { animation-delay: 100ms; }
-  .stagger-2 { animation-delay: 200ms; }
-  .stagger-3 { animation-delay: 300ms; }
-  .stagger-4 { animation-delay: 400ms; }
-  .stagger-5 { animation-delay: 500ms; }
-  .stagger-6 { animation-delay: 600ms; }
+  .stagger-1 {
+    animation-delay: 100ms;
+  }
+
+  .stagger-2 {
+    animation-delay: 200ms;
+  }
+
+  .stagger-3 {
+    animation-delay: 300ms;
+  }
+
+  .stagger-4 {
+    animation-delay: 400ms;
+  }
+
+  .stagger-5 {
+    animation-delay: 500ms;
+  }
+
+  .stagger-6 {
+    animation-delay: 600ms;
+  }
 
   @keyframes fadeUp {
     from {
       opacity: 0;
       transform: translateY(24px);
     }
+
     to {
       opacity: 1;
       transform: translateY(0);
@@ -238,8 +293,13 @@
   }
 
   @keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
   }
 
   @keyframes slideLeft {
@@ -247,6 +307,7 @@
       opacity: 0;
       transform: translateX(-24px);
     }
+
     to {
       opacity: 1;
       transform: translateX(0);
@@ -258,6 +319,7 @@
       opacity: 0;
       transform: translateX(24px);
     }
+
     to {
       opacity: 1;
       transform: translateX(0);
@@ -269,6 +331,7 @@
       opacity: 0;
       transform: scale(0.95);
     }
+
     to {
       opacity: 1;
       transform: scale(1);
@@ -277,6 +340,7 @@
 
   /* Reduced motion support */
   @media (prefers-reduced-motion: reduce) {
+
     .animate-fade-up,
     .animate-fade-in,
     .animate-slide-left,
