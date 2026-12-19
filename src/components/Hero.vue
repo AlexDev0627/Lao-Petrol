@@ -187,7 +187,7 @@ onUnmounted(() => {
             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75" />
             <span class="relative inline-flex rounded-full h-2 w-2 bg-accent" />
           </span>
-          <span class="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-white/90">
+          <span class="text-[11px] uppercase tracking-[0.18em] text-white/90">
             Certificación SIHO • Operaciones Nacionales e Internacionales
           </span>
         </div>
@@ -196,7 +196,7 @@ onUnmounted(() => {
         <div class="overflow-hidden mb-6 pb-2">
           <h1
             id="hero-title"
-            class="hero-mask-title font-heading text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-white leading-[1.06] text-balance tracking-tight drop-shadow-xl will-change-transform"
+            class="hero-mask-title text-4xl sm:text-5xl lg:text-6xl xl:text-7xl text-white leading-[1.06] text-balance tracking-tight drop-shadow-xl will-change-transform"
           >
             {{ t('hero.headline') }}
           </h1>
@@ -204,7 +204,7 @@ onUnmounted(() => {
 
         <!-- Subheadline (Masked Text Reveal) -->
         <div class="overflow-hidden mb-10 pb-1 max-w-2xl">
-          <p class="hero-mask-sub text-lg sm:text-xl text-white/85 leading-relaxed font-body will-change-transform">
+          <p class="hero-mask-sub  text-lg sm:text-xl text-white/85 leading-relaxed will-change-transform">
             {{ t('hero.subheadline') }}
           </p>
         </div>
@@ -215,7 +215,7 @@ onUnmounted(() => {
             <Button
               size="lg"
               @click="scrollToSection('#contacto')"
-              class="w-full sm:w-auto shadow-xl hover:shadow-accent/25 transition-all duration-300 font-semibold"
+              class="w-full sm:w-auto shadow-xl hover:shadow-accent/25 transition-all duration-300"
             >
               {{ t('hero.ctaPrimary') }}
             </Button>
@@ -225,7 +225,7 @@ onUnmounted(() => {
               variant="secondary"
               size="lg"
               @click="scrollToSection('#servicios')"
-              class="w-full sm:w-auto hover:bg-white/20 transition-all duration-300 backdrop-blur-md border-white/25 text-white font-semibold"
+              class="w-full sm:w-auto hover:bg-white/20 transition-all duration-300 backdrop-blur-md border-white/25 text-white"
             >
               {{ t('hero.ctaSecondary') }}
             </Button>
@@ -237,28 +237,28 @@ onUnmounted(() => {
           class="hero-stats-bar grid grid-cols-2 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/10 rounded-md bg-primary/40 backdrop-blur-md border border-white/15 shadow-2xl will-change-transform"
         >
           <div class="hero-stat-item p-5 sm:p-6">
-            <div class="font-mono text-2xl sm:text-3xl font-bold text-white tabular-nums mb-1">
+            <div class="text-2xl sm:text-3xl text-white tabular-nums mb-1">
               100%
             </div>
-            <div class="font-mono text-[11px] sm:text-xs text-white/70 uppercase tracking-[0.14em]">
+            <div class="text-[11px] sm:text-xs text-white/70 uppercase tracking-[0.14em]">
               Cumplimiento SIHO
             </div>
           </div>
 
           <div class="hero-stat-item p-5 sm:p-6">
-            <div class="font-mono text-2xl sm:text-3xl font-bold text-white tabular-nums mb-1">
+            <div class="text-2xl sm:text-3xl text-white tabular-nums mb-1">
               24/7
             </div>
-            <div class="font-mono text-[11px] sm:text-xs text-white/70 uppercase tracking-[0.14em]">
+            <div class="text-[11px] sm:text-xs text-white/70 uppercase tracking-[0.14em]">
               Disponibilidad Flota
             </div>
           </div>
 
           <div class="hero-stat-item col-span-2 md:col-span-1 p-5 sm:p-6">
-            <div class="font-mono text-2xl sm:text-3xl font-bold text-white mb-1">
+            <div class="text-2xl sm:text-3xl text-white mb-1">
               Nacional
             </div>
-            <div class="font-mono text-[11px] sm:text-xs text-white/70 uppercase tracking-[0.14em]">
+            <div class="text-[11px] sm:text-xs text-white/70 uppercase tracking-[0.14em]">
               Cobertura en Cuencas
             </div>
           </div>
@@ -270,7 +270,7 @@ onUnmounted(() => {
     <div
       class="hero-scroll-indicator absolute bottom-6 left-1/2 -translate-x-1/2 z-10 hidden md:flex flex-col items-center gap-1.5 will-change-transform"
     >
-      <span class="font-mono text-[10px] uppercase tracking-[0.22em] text-white/60">
+      <span class="text-[10px] uppercase tracking-[0.22em] text-white/60">
         Scroll
       </span>
       <span class="w-px h-7 bg-gradient-to-b from-accent to-transparent animate-pulse" />
