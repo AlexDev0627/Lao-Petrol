@@ -23,32 +23,31 @@ onMounted(async () => {
   if (reduceMotion || !wrapperRef.value) return
 
   ctx = gsap.context(() => {
-    const tl = gsap.timeline({
+    // 1. Expansión + revelación de contenido al ir entrando en pantalla
+    const expandTl = gsap.timeline({
       scrollTrigger: {
         trigger: wrapperRef.value,
-        start: 'top 50%',
-        end: 'center 35%',
+        start: 'top 60%',
+        end: 'top 10%',
         scrub: 0.6,
       },
     })
 
-    // 1. El panel arranca bien compacto al centro y se expande a sección completa
-    tl.fromTo(
-      '.cta-expand-panel',
-      {
-        clipPath: 'inset(26% 32% 26% 32% round 2.5rem)',
-        scale: 0.9,
-      },
-      {
-        clipPath: 'inset(0% 0% 0% 0% round 0rem)',
-        scale: 1,
-        duration: 0.9,
-        ease: 'power2.out',
-      },
-      0
-    )
-
-      // 2. La imagen de fondo hace zoom-out suave mientras se abre el panel
+    expandTl
+      .fromTo(
+        '.cta-expand-panel',
+        {
+          clipPath: 'inset(26% 32% 26% 32% round 2.5rem)',
+          scale: 0.9,
+        },
+        {
+          clipPath: 'inset(0% 0% 0% 0% round 0rem)',
+          scale: 1,
+          duration: 0.9,
+          ease: 'power2.out',
+        },
+        0
+      )
       .fromTo(
         '.cta-bg-image',
         { scale: 1.22 },
@@ -59,8 +58,6 @@ onMounted(async () => {
         },
         0
       )
-
-      // 3. El overlay oscuro se intensifica ligeramente para garantizar contraste al aparecer el texto
       .fromTo(
         '.cta-bg-overlay',
         { opacity: 0.45 },
@@ -71,16 +68,12 @@ onMounted(async () => {
         },
         0.15
       )
-
-      // 4. Línea superior de acento
       .fromTo(
         '.cta-top-line',
         { scaleX: 0, transformOrigin: 'center center' },
         { scaleX: 1, duration: 0.5, ease: 'none' },
         0.45
       )
-
-      // 5. Contenido interno entra progresivamente cuando el panel ya abrió
       .fromTo(
         '.cta-eyebrow',
         { y: 16, opacity: 0 },
@@ -105,6 +98,16 @@ onMounted(async () => {
         },
         0.55
       )
+
+    // 2. Pin limpio tipo cortina: deja CtaSection quieto mientras LocationSection (z-20) sube encima
+    ScrollTrigger.create({
+      trigger: wrapperRef.value,
+      start: 'top top',
+      end: '+=100%',
+      pin: true,
+      pinSpacing: false,
+      anticipatePin: 1,
+    })
   }, wrapperRef.value)
 
   refreshTimer = setTimeout(() => {
@@ -122,17 +125,17 @@ onUnmounted(() => {
   <Section
     id="contacto"
     background="default"
-    class="relative z-10 overflow-hidden !p-0"
+    class="relative z-10 overflow-x-clip !p-0"
   >
     <div
       ref="wrapperRef"
-      class="relative w-full min-h-[70vh] lg:min-h-[80vh] flex items-center justify-center"
+      class="relative w-full min-h-screen flex items-center justify-center"
     >
       <!-- Panel full-bleed que se expande completo -->
       <div
-        class="cta-expand-panel relative w-full min-h-[70vh] lg:min-h-[80vh] flex items-center justify-center overflow-hidden will-change-transform"
+        class="cta-expand-panel relative w-full min-h-screen flex items-center justify-center overflow-hidden will-change-transform"
       >
-        <!-- Imagen de fondo (reemplaza la ruta por tu imagen) -->
+        <!-- Imagen de fondo -->
         <img
           src="/assets/images/truck.jpeg"
           alt="Operaciones LAO PETROL"
@@ -141,13 +144,13 @@ onUnmounted(() => {
           aria-hidden="true"
         />
 
-        <!-- Overlay oscuro neutro para contraste sin fondo azul -->
+        <!-- Overlay oscuro neutro -->
         <div
           aria-hidden="true"
           class="cta-bg-overlay absolute inset-0 bg-gradient-to-b from-black/80 via-black/60 to-black/85 pointer-events-none"
         />
 
-        <!-- Grilla técnica muy sutil sobre la imagen -->
+        <!-- Grilla técnica sutil -->
         <div
           aria-hidden="true"
           class="absolute inset-0 bg-industrial-grid opacity-15 pointer-events-none"
@@ -159,7 +162,7 @@ onUnmounted(() => {
           class="cta-top-line pointer-events-none absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-accent to-transparent z-10 will-change-transform"
         />
 
-        <!-- Contenido centrado dentro del Container -->
+        <!-- Contenido centrado -->
         <Container class="relative z-10 py-20 lg:py-28">
           <div class="max-w-3xl mx-auto text-center">
             <!-- Eyebrow badge -->
