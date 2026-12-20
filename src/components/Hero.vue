@@ -147,7 +147,7 @@ onUnmounted(() => {
   <section
     ref="heroSectionRef"
     id="inicio"
-    class="relative min-h-screen flex items-center overflow-hidden pt-20 pb-20"
+    class="hero-section relative min-h-screen flex items-center overflow-hidden pt-20 pb-20"
     aria-labelledby="hero-title"
   >
     <!-- Background Video & Overlay con Parallax nativo de ScrollSmoother -->
