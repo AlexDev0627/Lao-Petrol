@@ -178,11 +178,8 @@ onMounted(async () => {
     })
 
     heroParallaxTl
-      // Imagen de fondo: baja lento y hace zoom sutil (el overlay se mantiene oscuro)
       .to('.contact-hero-bg', { yPercent: 12, scale: 1.15, ease: 'none' }, 0)
-      // Grilla: se desplaza más rápido para separar capas
       .to('.contact-hero-grid', { y: 80, scale: 1.05, ease: 'none' }, 0)
-      // Letras: se alejan (scale), se opacan (opacity) y suben un poco
       .to(
         '.contact-hero-content',
         {
@@ -195,7 +192,7 @@ onMounted(async () => {
         0
       )
 
-    // 3. INFO DE CONTACTO (Izquierda): cabecera + tarjetas escalonadas
+    // 3. INFO DE CONTACTO (Izquierda): cabecera + directorio escalonado
     gsap.from('.contact-info-header', {
       y: 26,
       opacity: 0,
@@ -267,24 +264,7 @@ onMounted(async () => {
         '-=0.55'
       )
 
-    // 5. MAPA: Wipe reveal con clip-path al hacer scroll
-    gsap.fromTo(
-      '.contact-map-reveal',
-      { clipPath: 'inset(12% 0% 0% 0%)', scale: 1.04 },
-      {
-        clipPath: 'inset(0% 0% 0% 0%)',
-        scale: 1,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '.contact-map-section',
-          start: 'top 90%',
-          end: 'center 55%',
-          scrub: true,
-        },
-      }
-    )
-
-    // 6. CTA FINAL
+    // 5. CTA FINAL
     gsap.from('.contact-back-cta', {
       y: 24,
       opacity: 0,
@@ -368,179 +348,227 @@ onUnmounted(() => {
       </Container>
     </Section>
 
-    <!-- WhatsApp Floating Button -->
+    <!-- WhatsApp Floating Button (Industrial & Expandible) -->
     <a
       :href="whatsappUrl"
       target="_blank"
       rel="noopener noreferrer"
-      class="contact-wa-fab fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-green-500 flex items-center justify-center shadow-2xl hover:shadow-green-500/40 hover:scale-110 transition-transform duration-300 will-change-transform"
       aria-label="Contactar por WhatsApp"
+      class="contact-wa-fab group fixed bottom-6 right-6 z-50 flex items-center gap-0 hover:gap-3 h-12 px-3.5 bg-primary/90 hover:bg-emerald-600 backdrop-blur-md text-white border border-emerald-500/50 hover:border-emerald-400 shadow-2xl transition-all duration-300 will-change-transform"
     >
-      <span class="absolute inset-0 rounded-full bg-green-400 opacity-40 animate-ping" />
-      <svg class="relative z-10 w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24">
-        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.611-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.263.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378 9.86 9.86 0 0 1-.397-.424l-.022-.017-.017-.023a9.88 9.88 0 0 1-.424-.397 9.87 9.87 0 0 1-1.378-5.031h-.003a9.87 9.87 0 0 1 1.378-5.031 9.86 9.86 0 0 1 .397-.424l.022-.017.017-.023a9.88 9.88 0 0 1 .424-.397 9.87 9.87 0 0 1 5.031-1.378h.003c2.15 0 4.137.868 5.67 2.41a9.87 9.87 0 0 1 2.41 5.67h-.003a9.87 9.87 0 0 1-2.41 5.67 9.87 9.87 0 0 1-5.67 2.41Z" />
-      </svg>
-      <span class="absolute -top-1 -right-1 z-20 w-5 h-5 bg-accent rounded-full flex items-center justify-center text-[10px] font-bold text-white shadow">1</span>
+      <span class="relative flex items-center justify-center">
+        <span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping" />
+        <span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-emerald-500 border border-primary" />
+        <svg class="w-5 h-5 text-emerald-400 group-hover:text-white transition-colors" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.611-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.263.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378 9.86 9.86 0 0 1-.397-.424l-.022-.017-.017-.023a9.88 9.88 0 0 1-.424-.397 9.87 9.87 0 0 1-1.378-5.031h-.003a9.87 9.87 0 0 1 1.378-5.031 9.86 9.86 0 0 1 .397-.424l.022-.017.017-.023a9.88 9.88 0 0 1 .424-.397 9.87 9.87 0 0 1 5.031-1.378h.003c2.15 0 4.137.868 5.67 2.41a9.87 9.87 0 0 1 2.41 5.67h-.003a9.87 9.87 0 0 1-2.41 5.67 9.87 9.87 0 0 1-5.67 2.41Z" />
+        </svg>
+      </span>
+      <span class="max-w-0 overflow-hidden whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.18em] group-hover:max-w-[140px] transition-all duration-300">
+        WhatsApp
+      </span>
     </a>
 
     <!-- Contact Info + Form -->
-    <Section background="surface" class="relative z-20 py-16 sm:py-24">
+    <Section background="surface" class="relative z-20 py-20 sm:py-28 border-t border-primary/10">
       <Container>
-        <div class="contact-main-grid grid lg:grid-cols-2 gap-12">
-          <!-- Contact Info - Left -->
-          <div class="space-y-8 pr-0 lg:pr-8">
+        <div class="contact-main-grid grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <!-- Contact Info - Left (5 cols) -->
+          <div class="lg:col-span-5 space-y-10">
             <div class="contact-info-header">
-              <h2 class="font-heading text-3xl sm:text-4xl font-bold text-primary mb-4">
+              <div class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-accent mb-4">
+                <span class="w-1.5 h-1.5 bg-accent inline-block" />
+                <span>CANALES DIRECTOS // 24-7</span>
+              </div>
+              <h2 class="font-heading text-3xl sm:text-4xl font-light tracking-tight text-primary mb-4">
                 {{ t('contact.info.title') }}
               </h2>
-              <p class="text-text-secondary leading-relaxed">
+              <p class="text-text-secondary text-sm sm:text-base leading-relaxed">
                 {{ t('contact.info.description') }}
               </p>
             </div>
 
-            <div class="contact-info-list space-y-6">
-              <!-- Address -->
-              <div class="contact-info-card flex gap-4 p-6 industrial-card rounded-xl hover:border-accent/40 hover:-translate-y-0.5 transition-all duration-300 will-change-transform">
-                <div class="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center text-accent flex-shrink-0">
-                  <Icon name="map-pin" class="w-6 h-6" />
-                </div>
-                <div>
-                  <h3 class="font-heading font-semibold text-lg text-primary mb-1">
-                    {{ t('contact.info.address.title') }}
-                  </h3>
-                  <p class="text-text-secondary">{{ t('contact.info.address.detail') }}</p>
+            <!-- Directorio técnico con separadores limpios -->
+            <div class="contact-info-list border-t border-primary/15 divide-y divide-primary/10">
+              <!-- 01. Address + Enlace directo a Google Maps -->
+              <div class="contact-info-card group py-5 flex gap-4 will-change-transform">
+                <span class="font-mono text-xs text-accent pt-0.5 select-none">01</span>
+                <div class="flex-1">
+                  <div class="flex items-center gap-2 mb-1.5">
+                    <Icon name="map-pin" class="w-3.5 h-3.5 text-primary/50 group-hover:text-accent transition-colors" />
+                    <h3 class="font-mono text-[11px] uppercase tracking-[0.18em] text-text-secondary">
+                      {{ t('contact.info.address.title') }}
+                    </h3>
+                  </div>
+                  <p class="text-primary font-medium text-sm leading-relaxed">
+                    {{ t('contact.info.address.detail') }}
+                  </p>
+                  <a
+                    href="https://maps.google.com/?q=10.49051523599662,-66.86566104925306"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 mt-2 font-mono text-[11px] uppercase tracking-wider text-accent hover:underline"
+                  >
+                    <span>10.4905° N, 66.8657° W · Ver mapa</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
                 </div>
               </div>
 
-              <!-- Phones -->
-              <div class="contact-info-card flex gap-4 p-6 industrial-card rounded-xl hover:border-accent/40 hover:-translate-y-0.5 transition-all duration-300 will-change-transform">
-                <div class="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center text-accent flex-shrink-0">
-                  <Icon name="phone" class="w-6 h-6" />
-                </div>
-                <div>
-                  <h3 class="font-heading font-semibold text-lg text-primary mb-1">
-                    {{ t('contact.info.phone.title') }}
-                  </h3>
-                  <div class="flex flex-col space-y-1">
-                    <a href="tel:+582125550123" class="text-text-secondary hover:text-accent transition-colors">
+              <!-- 02. Phones -->
+              <div class="contact-info-card group py-5 flex gap-4 will-change-transform">
+                <span class="font-mono text-xs text-accent pt-0.5 select-none">02</span>
+                <div class="flex-1">
+                  <div class="flex items-center gap-2 mb-1.5">
+                    <Icon name="phone" class="w-3.5 h-3.5 text-primary/50 group-hover:text-accent transition-colors" />
+                    <h3 class="font-mono text-[11px] uppercase tracking-[0.18em] text-text-secondary">
+                      {{ t('contact.info.phone.title') }}
+                    </h3>
+                  </div>
+                  <div class="flex flex-col space-y-1 font-mono text-sm">
+                    <a href="tel:+582125550123" class="text-primary hover:text-accent transition-colors">
                       {{ t('contact.info.phone.landline') }}
                     </a>
-                    <a href="tel:+584145550123" class="text-text-secondary hover:text-accent transition-colors">
+                    <a href="tel:+584145550123" class="text-primary hover:text-accent transition-colors">
                       {{ t('contact.info.phone.mobile') }}
                     </a>
                   </div>
                 </div>
               </div>
 
-              <!-- Emails -->
-              <div class="contact-info-card flex gap-4 p-6 industrial-card rounded-xl hover:border-accent/40 hover:-translate-y-0.5 transition-all duration-300 will-change-transform">
-                <div class="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center text-accent flex-shrink-0">
-                  <Icon name="mail" class="w-6 h-6" />
-                </div>
-                <div>
-                  <h3 class="font-heading font-semibold text-lg text-primary mb-1">
-                    {{ t('contact.info.email.title') }}
-                  </h3>
-                  <div class="flex flex-col space-y-1">
-                    <a href="mailto:operaciones@laopetrol.com" class="text-text-secondary hover:text-accent transition-colors">
+              <!-- 03. Emails -->
+              <div class="contact-info-card group py-5 flex gap-4 will-change-transform">
+                <span class="font-mono text-xs text-accent pt-0.5 select-none">03</span>
+                <div class="flex-1">
+                  <div class="flex items-center gap-2 mb-1.5">
+                    <Icon name="mail" class="w-3.5 h-3.5 text-primary/50 group-hover:text-accent transition-colors" />
+                    <h3 class="font-mono text-[11px] uppercase tracking-[0.18em] text-text-secondary">
+                      {{ t('contact.info.email.title') }}
+                    </h3>
+                  </div>
+                  <div class="flex flex-col space-y-1 text-sm">
+                    <a href="mailto:operaciones@laopetrol.com" class="text-primary hover:text-accent transition-colors">
                       {{ t('contact.info.email.operations') }}
                     </a>
-                    <a href="mailto:comercial@laopetrol.com" class="text-text-secondary hover:text-accent transition-colors">
+                    <a href="mailto:comercial@laopetrol.com" class="text-primary hover:text-accent transition-colors">
                       {{ t('contact.info.email.commercial') }}
                     </a>
-                    <a href="mailto:rrhh@laopetrol.com" class="text-text-secondary hover:text-accent transition-colors">
+                    <a href="mailto:rrhh@laopetrol.com" class="text-primary hover:text-accent transition-colors">
                       {{ t('contact.info.email.hr') }}
                     </a>
                   </div>
                 </div>
               </div>
 
-              <!-- Hours -->
-              <div class="contact-info-card flex gap-4 p-6 industrial-card rounded-xl hover:border-accent/40 hover:-translate-y-0.5 transition-all duration-300 will-change-transform">
-                <div class="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center text-accent flex-shrink-0">
-                  <Icon name="clock" class="w-6 h-6" />
-                </div>
-                <div>
-                  <h3 class="font-heading font-semibold text-lg text-primary mb-1">
-                    {{ t('contact.info.hours.title') }}
-                  </h3>
-                  <div class="space-y-1 text-text-secondary">
+              <!-- 04. Hours -->
+              <div class="contact-info-card group py-5 flex gap-4 will-change-transform">
+                <span class="font-mono text-xs text-accent pt-0.5 select-none">04</span>
+                <div class="flex-1">
+                  <div class="flex items-center gap-2 mb-1.5">
+                    <Icon name="clock" class="w-3.5 h-3.5 text-primary/50 group-hover:text-accent transition-colors" />
+                    <h3 class="font-mono text-[11px] uppercase tracking-[0.18em] text-text-secondary">
+                      {{ t('contact.info.hours.title') }}
+                    </h3>
+                  </div>
+                  <div class="space-y-1 text-sm text-text-secondary">
                     <p>{{ t('contact.info.hours.weekdays') }}</p>
                     <p>{{ t('contact.info.hours.saturday') }}</p>
                     <p>{{ t('contact.info.hours.sunday') }}</p>
-                    <p class="text-accent font-medium">{{ t('contact.info.hours.emergency') }}</p>
+                    <p class="font-mono text-xs text-accent pt-1 uppercase tracking-wider">
+                      {{ t('contact.info.hours.emergency') }}
+                    </p>
                   </div>
                 </div>
               </div>
             </div>
 
-            <!-- WhatsApp CTA Card -->
-            <div class="contact-wa-card p-6 bg-gradient-to-r from-green-500 to-green-600 rounded-xl text-white shadow-lg will-change-transform">
-              <div class="flex items-center gap-4">
-                <div class="w-14 h-14 rounded-xl bg-white/20 flex items-center justify-center flex-shrink-0">
-                  <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.611-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.263.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378 9.86 9.86 0 0 1-.397-.424l-.022-.017-.017-.023a9.88 9.88 0 0 1-.424-.397 9.87 9.87 0 0 1-1.378-5.031h-.003a9.87 9.87 0 0 1 1.378-5.031 9.86 9.86 0 0 1 .397-.424l.022-.017.017-.023a9.88 9.88 0 0 1 .424-.397 9.87 9.87 0 0 1 5.031-1.378h.003c2.15 0 4.137.868 5.67 2.41a9.87 9.87 0 0 1 2.41 5.67h-.003a9.87 9.87 0 0 1-2.41 5.67 9.87 9.87 0 0 1-5.67 2.41Z" />
-                  </svg>
-                </div>
-                <div>
-                  <h3 class="font-heading font-semibold text-xl mb-1">
+            <!-- WhatsApp Bar (estética industrial con botón atractivo) -->
+            <div class="contact-wa-card relative bg-primary text-white p-5 border-l-2 border-emerald-500 will-change-transform">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="space-y-1">
+                  <div class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-emerald-400">
+                    <span class="relative flex h-2 w-2">
+                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                      <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+                    </span>
+                    <span>Canal Directo · En línea</span>
+                  </div>
+                  <h3 class="font-heading text-base font-medium tracking-tight text-white">
                     {{ t('contact.info.whatsapp.title') }}
                   </h3>
-                  <p class="text-green-100 mb-3">{{ t('contact.info.whatsapp.description') }}</p>
-                  <a
-                    :href="whatsappUrl"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="inline-flex items-center gap-2 px-5 py-2.5 bg-white text-green-600 rounded-lg font-semibold hover:bg-green-50 transition-colors"
-                  >
-                    {{ t('contact.info.whatsapp.button') }}
-                  </a>
+                  <p class="text-xs text-white/65 leading-relaxed">
+                    {{ t('contact.info.whatsapp.description') }}
+                  </p>
                 </div>
+
+                <a
+                  :href="whatsappUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="group relative flex-shrink-0 inline-flex items-center justify-center gap-2.5 px-5 py-3 bg-emerald-500/15 hover:bg-emerald-500 text-emerald-300 hover:text-white font-mono text-xs uppercase tracking-[0.15em] border border-emerald-500/50 hover:border-emerald-400 transition-all duration-300 overflow-hidden"
+                >
+                  <svg class="w-4 h-4 relative z-10 transition-transform duration-300 group-hover:scale-110" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.611-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.263.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378 9.86 9.86 0 0 1-.397-.424l-.022-.017-.017-.023a9.88 9.88 0 0 1-.424-.397 9.87 9.87 0 0 1-1.378-5.031h-.003a9.87 9.87 0 0 1 1.378-5.031 9.86 9.86 0 0 1 .397-.424l.022-.017.017-.023a9.88 9.88 0 0 1 .424-.397 9.87 9.87 0 0 1 5.031-1.378h.003c2.15 0 4.137.868 5.67 2.41a9.87 9.87 0 0 1 2.41 5.67h-.003a9.87 9.87 0 0 1-2.41 5.67 9.87 9.87 0 0 1-5.67 2.41Z" />
+                  </svg>
+                  <span class="relative z-10">{{ t('contact.info.whatsapp.button') }}</span>
+                  <span aria-hidden="true" class="relative z-10 transition-transform duration-300 group-hover:translate-x-0.5">→</span>
+                </a>
               </div>
             </div>
           </div>
 
-          <!-- Contact Form - Right -->
-          <div>
+          <!-- Contact Form - Right (7 cols) -->
+          <div class="lg:col-span-7">
             <div
               ref="formCardRef"
-              class="relative industrial-card p-8 rounded-2xl shadow-xl border border-primary/10 will-change-transform"
+              class="relative bg-white border border-primary/15 p-6 sm:p-10 will-change-transform"
             >
-              <!-- Esquinas crosshair -->
-              <span aria-hidden="true" class="pointer-events-none absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-accent/40 rounded-tl-2xl" />
-              <span aria-hidden="true" class="pointer-events-none absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-accent/40 rounded-tr-2xl" />
-              <span aria-hidden="true" class="pointer-events-none absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-accent/40 rounded-bl-2xl" />
-              <span aria-hidden="true" class="pointer-events-none absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-accent/40 rounded-br-2xl" />
+              <!-- Esquinas crosshair precisas -->
+              <span aria-hidden="true" class="pointer-events-none absolute -top-px -left-px w-3 h-3 border-t-2 border-l-2 border-accent" />
+              <span aria-hidden="true" class="pointer-events-none absolute -top-px -right-px w-3 h-3 border-t-2 border-r-2 border-accent" />
+              <span aria-hidden="true" class="pointer-events-none absolute -bottom-px -left-px w-3 h-3 border-b-2 border-l-2 border-accent" />
+              <span aria-hidden="true" class="pointer-events-none absolute -bottom-px -right-px w-3 h-3 border-b-2 border-r-2 border-accent" />
 
-              <h2 class="contact-form-field font-heading text-2xl sm:text-3xl font-bold text-primary mb-6">
-                {{ t('contact.form.title') }}
-              </h2>
+              <!-- Barra superior técnica -->
+              <div class="contact-form-field flex items-center justify-between border-b border-primary/10 pb-4 mb-8">
+                <div>
+                  <span class="block font-mono text-[10px] uppercase tracking-[0.22em] text-text-secondary/70 mb-1">
+                    SYS.FORM // REQ-01
+                  </span>
+                  <h2 class="font-heading text-2xl sm:text-3xl font-light tracking-tight text-primary">
+                    {{ t('contact.form.title') }}
+                  </h2>
+                </div>
+                <span class="hidden sm:inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-primary/60 border border-primary/15 px-2.5 py-1">
+                  <span class="w-1.5 h-1.5 bg-accent rounded-full" />
+                  SLA 24H
+                </span>
+              </div>
 
               <!-- Success Message -->
               <div
                 v-if="submitStatus === 'success'"
                 ref="statusRef"
-                class="mb-6 p-4 bg-green-50 border border-green-200 rounded-lg flex items-center gap-3"
+                class="mb-6 p-4 bg-green-50/80 border-l-2 border-green-600 flex items-center gap-3"
               >
-                <svg class="w-6 h-6 text-green-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="w-5 h-5 text-green-700 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                 </svg>
-                <p class="text-green-800">{{ t('contact.form.successMessage') }}</p>
+                <p class="text-green-900 text-sm">{{ t('contact.form.successMessage') }}</p>
               </div>
 
               <!-- Error Message -->
               <div
                 v-if="submitStatus === 'error'"
-                class="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg flex items-center gap-3"
+                class="mb-6 p-4 bg-red-50/80 border-l-2 border-red-600 flex items-center gap-3"
               >
-                <svg class="w-6 h-6 text-red-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="w-5 h-5 text-red-700 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
                 </svg>
-                <p class="text-red-800">{{ t('contact.form.errorMessage') }}</p>
+                <p class="text-red-900 text-sm">{{ t('contact.form.errorMessage') }}</p>
               </div>
 
-              <form @submit.prevent="handleSubmit" class="space-y-5">
-                <div class="contact-form-field grid sm:grid-cols-2 gap-5">
+              <form @submit.prevent="handleSubmit" class="space-y-6">
+                <div class="contact-form-field grid sm:grid-cols-2 gap-6">
                   <Input
                     v-model="form.name"
                     :label="t('contact.form.fields.name')"
@@ -560,7 +588,7 @@ onUnmounted(() => {
                   />
                 </div>
 
-                <div class="contact-form-field grid sm:grid-cols-2 gap-5">
+                <div class="contact-form-field grid sm:grid-cols-2 gap-6">
                   <Input
                     v-model="form.company"
                     :label="t('contact.form.fields.company')"
@@ -577,12 +605,12 @@ onUnmounted(() => {
                 </div>
 
                 <div class="contact-form-field">
-                  <label class="block text-sm font-medium text-text-secondary mb-2">
+                  <label class="block font-mono text-[11px] uppercase tracking-[0.16em] text-text-secondary mb-2">
                     {{ t('contact.form.fields.subject') }}
                   </label>
                   <select
                     v-model="form.subject"
-                    class="w-full px-4 py-3 bg-white border border-gray-200 rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent text-text-primary transition-shadow"
+                    class="w-full px-4 py-3 bg-surface/40 border border-primary/15 rounded-none focus:outline-none focus:border-accent focus:bg-white text-sm text-primary transition-colors"
                     aria-label="Asunto"
                   >
                     <option v-for="s in subjects" :key="s.value" :value="s.value">
@@ -602,21 +630,24 @@ onUnmounted(() => {
                   />
                 </div>
 
-                <div class="contact-form-field">
+                <div class="contact-form-field pt-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-t border-primary/10">
+                  <span class="font-mono text-[10px] uppercase tracking-wider text-text-secondary/70">
+                    * Campos requeridos
+                  </span>
                   <Button
                     type="submit"
                     size="lg"
-                    class="w-full sm:w-auto"
+                    class="w-full sm:w-auto !rounded-none font-mono text-xs uppercase tracking-[0.15em]"
                     :disabled="isSubmitting"
                   >
                     <span v-if="isSubmitting" class="flex items-center gap-2">
-                      <svg class="animate-spin h-5 w-5" viewBox="0 0 24 24">
+                      <svg class="animate-spin h-4 w-4" viewBox="0 0 24 24">
                         <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none" />
                         <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
                       </svg>
                       {{ t('contact.form.submitting') }}
                     </span>
-                    <span v-else>{{ t('contact.form.submit') }}</span>
+                    <span v-else>{{ t('contact.form.submit') }} →</span>
                   </Button>
                 </div>
               </form>
@@ -626,36 +657,6 @@ onUnmounted(() => {
       </Container>
     </Section>
 
-    <!-- Map Section -->
-    <Section background="default" class="contact-map-section py-0 overflow-hidden">
-      <div class="contact-map-reveal relative h-[500px] lg:h-[600px] will-change-transform">
-        <iframe
-          :title="t('contact.map.title')"
-          src="https://maps.google.com/maps?q=10.49051523599662,-66.86566104925306&hl=es&z=16&output=embed"
-          class="absolute inset-0 w-full h-full"
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"
-          allowfullscreen
-          style="border: 0;"
-        />
-      </div>
-    </Section>
-
-    <!-- Back to Home CTA -->
-    <Section background="primary" class="py-16">
-      <Container>
-        <div class="contact-back-cta text-center will-change-transform">
-          <Button
-            variant="secondary"
-            size="lg"
-            @click="router.push('/')"
-            class="w-full sm:w-auto"
-          >
-            {{ t('contact.backToHome') }}
-          </Button>
-        </div>
-      </Container>
-    </Section>
   </div>
 </template>
 
