@@ -164,17 +164,36 @@ onMounted(async () => {
         0.8
       )
 
-    // 2. HERO: Parallax sutil en la grilla de fondo
-    gsap.to('.contact-hero-grid', {
-      y: 60,
-      ease: 'none',
+    // 2. HERO: Pin tipo telón + Parallax en imagen, grilla y contenido
+    const heroParallaxTl = gsap.timeline({
       scrollTrigger: {
         trigger: '.contact-hero-section',
         start: 'top top',
-        end: 'bottom top',
+        end: '+=100%',
         scrub: true,
+        pin: true,
+        pinSpacing: false,
+        anticipatePin: 1,
       },
     })
+
+    heroParallaxTl
+      // Imagen de fondo: baja lento y hace zoom sutil (el overlay se mantiene oscuro)
+      .to('.contact-hero-bg', { yPercent: 12, scale: 1.15, ease: 'none' }, 0)
+      // Grilla: se desplaza más rápido para separar capas
+      .to('.contact-hero-grid', { y: 80, scale: 1.05, ease: 'none' }, 0)
+      // Letras: se alejan (scale), se opacan (opacity) y suben un poco
+      .to(
+        '.contact-hero-content',
+        {
+          scale: 0.88,
+          opacity: 0.1,
+          yPercent: -12,
+          transformOrigin: 'center center',
+          ease: 'none',
+        },
+        0
+      )
 
     // 3. INFO DE CONTACTO (Izquierda): cabecera + tarjetas escalonadas
     gsap.from('.contact-info-header', {
@@ -294,14 +313,38 @@ onUnmounted(() => {
 <template>
   <div ref="pageRef" class="min-h-screen">
     <!-- Page Hero -->
-    <Section background="primary" class="contact-hero-section relative overflow-hidden pt-32 pb-20">
-      <div class="contact-hero-grid absolute -inset-y-12 inset-x-0 bg-grid-pattern opacity-20 will-change-transform" />
-      <!-- Scanline sutil -->
+    <Section
+      background="primary"
+      class="contact-hero-section relative z-10 overflow-hidden !min-h-[70vh] flex items-center pt-32 pb-20"
+    >
+      <!-- 1. Imagen de fondo (z-0) -->
+      <img
+        src="/assets/images/contact/contact-hero.jpg"
+        alt="Operaciones LAO PETROL"
+        aria-hidden="true"
+        class="contact-hero-bg absolute inset-0 z-0 w-full h-full object-cover will-change-transform"
+      />
+
+      <!-- 2. Overlay oscuro (z-[1]) -->
       <div
         aria-hidden="true"
-        class="contact-scanline pointer-events-none absolute left-0 right-0 h-px bg-gradient-to-r from-transparent via-accent/40 to-transparent"
+        class="contact-hero-overlay absolute inset-0 z-[1] bg-gradient-to-b from-primary/85 via-primary/70 to-primary/90 pointer-events-none"
       />
-      <Container class="relative z-10">
+
+      <!-- 3. Grilla técnica (z-[2]) -->
+      <div
+        aria-hidden="true"
+        class="contact-hero-grid absolute -inset-y-12 inset-x-0 z-[2] bg-grid-pattern opacity-20 pointer-events-none will-change-transform"
+      />
+
+      <!-- 4. Scanline sutil (z-[3]) -->
+      <div
+        aria-hidden="true"
+        class="contact-scanline pointer-events-none absolute left-0 right-0 z-[3] h-px bg-gradient-to-r from-transparent via-accent/40 to-transparent"
+      />
+
+      <!-- 5. Contenido (z-10) -->
+      <Container class="contact-hero-content relative z-10 will-change-transform">
         <div class="text-center max-w-3xl mx-auto">
           <div class="contact-hero-badge industrial-badge mb-5 inline-flex will-change-transform">
             <span class="w-2 h-2 rounded-full bg-accent animate-pulse mr-2" />
@@ -341,7 +384,7 @@ onUnmounted(() => {
     </a>
 
     <!-- Contact Info + Form -->
-    <Section background="surface" class="py-16 sm:py-24">
+    <Section background="surface" class="relative z-20 py-16 sm:py-24">
       <Container>
         <div class="contact-main-grid grid lg:grid-cols-2 gap-12">
           <!-- Contact Info - Left -->
