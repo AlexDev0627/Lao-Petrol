@@ -173,7 +173,7 @@ onUnmounted(() => {
               </div>
 
               <h2
-                class="font-heading font-bold text-4xl sm:text-5xl lg:text-6xl text-primary leading-[1.06] tracking-tight mb-6"
+                class="font-heading font-light text-4xl sm:text-5xl lg:text-6xl text-primary leading-[1.06] tracking-tight mb-6"
               >
                 {{ t('services.title') }}
               </h2>
