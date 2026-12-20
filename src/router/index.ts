@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
+import { ScrollSmoother, ScrollTrigger } from '@/plugins/gsap'
 
 const routes: RouteRecordRaw[] = [
   {
@@ -17,15 +18,32 @@ const routes: RouteRecordRaw[] = [
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes,
-  scrollBehavior(to, from, savedPosition) {
-    if (savedPosition) {
-      return savedPosition
-    }
+  scrollBehavior(to) {
+    // Si hay un hash (ej. /#servicios), ir a esa sección
     if (to.hash) {
       return { el: to.hash, behavior: 'smooth', top: 80 }
     }
-    return { top: 0, behavior: 'smooth' }
+    // Siempre arriba al instante (evita savedPosition y conflictos con ScrollSmoother)
+    return { top: 0, behavior: 'auto' }
   },
+})
+
+router.afterEach((to) => {
+  const smoother = ScrollSmoother.get()
+
+  // Si no hay hash, fuerza el scroll a 0 en ScrollSmoother
+  if (!to.hash) {
+    if (smoother) {
+      smoother.scrollTo(0, false)
+    } else {
+      window.scrollTo(0, 0)
+    }
+  }
+
+  // Recalcula alturas para las animaciones de la nueva vista
+  setTimeout(() => {
+    ScrollTrigger.refresh()
+  }, 150)
 })
 
 export default router
