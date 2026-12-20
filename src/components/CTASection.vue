@@ -99,7 +99,7 @@ onMounted(async () => {
         0.55
       )
 
-    // 2. Pin limpio tipo cortina: deja CtaSection quieto mientras LocationSection (z-20) sube encima
+    // 2. Pin limpio tipo cortina
     ScrollTrigger.create({
       trigger: wrapperRef.value,
       start: 'top top',
@@ -108,6 +108,21 @@ onMounted(async () => {
       pinSpacing: false,
       anticipatePin: 1,
     })
+
+    // 3. Parallax interno mientras LocationSection sube por encima
+    const exitParallaxTl = gsap.timeline({
+      scrollTrigger: {
+        trigger: wrapperRef.value,
+        start: 'top top',
+        end: '+=100%',
+        scrub: true,
+      },
+    })
+
+    exitParallaxTl
+      .to('.cta-bg-image', { scale: 1.1, yPercent: 12, ease: 'none' }, 0)
+      .to('.cta-content', { yPercent: -16, opacity: 0.2, ease: 'none' }, 0)
+      .to('.cta-bg-overlay', { opacity: 0.92, ease: 'none' }, 0)
   }, wrapperRef.value)
 
   refreshTimer = setTimeout(() => {
@@ -162,8 +177,8 @@ onUnmounted(() => {
           class="cta-top-line pointer-events-none absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-accent to-transparent z-10 will-change-transform"
         />
 
-        <!-- Contenido centrado -->
-        <Container class="relative z-10 py-20 lg:py-28">
+        <!-- Contenido centrado (agregada clase .cta-content para parallax de salida) -->
+        <Container class="cta-content relative z-10 py-20 lg:py-28 will-change-transform">
           <div class="max-w-3xl mx-auto text-center">
             <!-- Eyebrow badge -->
             <div
