@@ -7,58 +7,75 @@
     "contact": "Contacto"
   },
   "hero": {
-    "headline": "Capacidad Operativa y Soluciones Integrales para el Sector Energético",
-    "subheadline": "Ejecución técnica, flota especializada vacuum, procura de equipos y dotación industrial con estándares internacionales.",
-    "ctaPrimary": "Solicitar Cotización / Licitación",
+    "headline": "Servicio Vacuum 7/7 de alta capacidad con trazabilidad por barril para que tu producción nunca se detenga.",
+    "subheadline": "Unidades Vacuum de 160 bls diseñadas para los retos de la Faja Petrolífera del Orinoco y operaciones industriales en Venezuela. Seguridad SIHO, despacho diario y control exacto por viaje.",
+    "ctaPrimary": "Solicitar cotización / Agendar reunión técnica",
     "ctaSecondary": "Ver Servicios"
   },
   "about": {
-    "title": "Solidez Corporativa y Alcance Técnico",
-    "description": "Con sede en Caracas y capacidad de despliegue nacional e internacional, LAO PETROL 13, C.A. ofrece respaldo integral a operadoras públicas y privadas en todas las fases de mantenimiento, logística y procura industrial.",
+    "title": "Sobre Nosotros",
+    "historyLabel": "Historia",
+    "history": "LAO PETROL 13, C.A. es una empresa venezolana constituida para ofrecer soluciones integrales a la industria petrolera, gasífera, petroquímica e industrial. Con sede administrativa en Caracas (Torre El Rosal, Chacao) y proyección operativa en las principales cuencas del país, iniciamos nuestras operaciones priorizando la solución más crítica en campo: el manejo y transporte eficiente de fluidos mediante flota Vacuum especializada.",
+    "missionLabel": "Misión",
+    "mission": "Garantizar la continuidad operativa de nuestros clientes mediante el transporte, achique y manejo seguro de hidrocarburos y fluidos industriales, cumpliendo los más altos estándares de seguridad industrial (SIHO), trazabilidad por barril y compromiso ambiental.",
+    "visionLabel": "Visión",
+    "vision": "Consolidarnos como un aliado estratégico de referencia en servicios petroleros en Venezuela, ampliando progresivamente nuestra oferta desde la logística de fluidos hacia el mantenimiento industrial, transporte pesado, procura y obras conexas.",
+    "experienceLabel": "Experiencia",
+    "experience": "Empresa de nueva constitución (2026) respaldada por dirección y capacidad operativa aliada con ejecución comprobada en la Faja Petrolífera del Orinoco.",
+    "experienceNote": "Respaldados por un equipo operativo con experiencia comprobada en campo",
+    "differentiatorsLabel": "Diferenciadores",
     "highlights": [
-      "Cumplimiento de normas SIHO y remediación ambiental",
-      "Flota propia y alquiler de equipos vacuum de alta/baja presión",
-      "Capacidad de participación en licitaciones y alianzas estratégicas"
+      "Seguridad SIHO y trazabilidad por barril en cada operación",
+      "Flota Vacuum de 160 bls diseñada para la Faja Petrolífera del Orinoco",
+      "Despacho diario 7/7 con control exacto por viaje",
+      "Compromiso ambiental y remediación en cada intervención"
     ]
   },
   "services": {
-    "title": "Nuestros Servicios",
-    "subtitle": "Soluciones integrales para cada fase de su proyecto",
+    "title": "Servicios / Productos",
+    "subtitle": "Enfoque actual: Servicio integral de Unidades Vacuum y manejo de fluidos. (Precios: Bajo cotización, según ruta, distancia, volumen estimado y frecuencia diaria).",
+    "benefitsLabel": "Beneficios",
     "items": [
       {
         "id": 1,
-        "title": "Ingeniería y Mantenimiento Industrial",
-        "summary": "Construcción, montaje y mantenimiento de oleoductos, gasoductos, tanques y plantas. Soldadura, sandblasting, control de corrosión y paradas de planta.",
-        "image": "/assets/images/services/maquinaria.jpg"
-      },
-      {
-        "id": 2,
-        "title": "Manejo de Fluidos y Servicios Vacuum",
-        "summary": "Succión, trasiego, transporte y saneamiento de crudo, aguas de producción y lodos con flota cisterna y unidades vacuum. Remediación ambiental y desmalezado.",
+        "title": "Trasegado de Crudo de Pozos a Macolla",
+        "summary": "Recolección en locación y descarga en macolla o estación de flujo mediante rutas y frecuencias ajustadas a la tasa de producción de cada pozo.",
+        "benefits": "Evita el cierre de pozos por falta de capacidad de almacenamiento y reduce la producción diferida, con registro exacto de cada viaje.",
         "image": "/assets/images/services/vacuum-truck-howo-pdvsa.webp"
       },
       {
-        "id": 3,
-        "title": "Transporte Pesado y Logística",
-        "summary": "Movilización de carga sobredimensionada, tubulares (casing/tubing), agua industrial/potable y traslado de personal técnico a campo.",
+        "id": 2,
+        "title": "Transporte de Diluyente",
+        "summary": "Suministro y traslado de diluyente a pozos y macollas para facilitar el manejo y movilidad de crudo extrapesado.",
+        "benefits": "Mantiene la viscosidad operativa adecuada y asegura la continuidad en los ciclos de extracción.",
         "image": "/assets/images/services/transport.jpg"
       },
       {
+        "id": 3,
+        "title": "Manejo de Fluidos de Pozo y Agua de Producción",
+        "summary": "Succión, transporte terrestre, saneamiento y disposición final de aguas de producción, aguas de formación y efluentes en tanques y fosas.",
+        "benefits": "Cumplimiento ambiental en locación y prevención de desbordamientos o paradas no programadas.",
+        "image": "/assets/images/services/vacuum-truck-howo-pdvsa.webp"
+      },
+      {
         "id": 4,
-        "title": "Procura e Insumos Especializados",
-        "summary": "Suministro y alquiler de taladros, bombas, válvulas, sistemas SCADA, repuestos de maquinaria pesada y reactivos químicos.",
-        "image": "/assets/images/services/valvulas.webp"
+        "title": "Soporte a Taladros y Rehabilitación (Workover)",
+        "summary": "Manejo continuo de lodos de perforación, fluidos de completación y recortes durante trabajos de perforación, completación y mantenimiento de pozos.",
+        "benefits": "Agiliza las operaciones de taladro y mantiene el área de trabajo despejada y segura.",
+        "image": "/assets/images/services/maquinaria.jpg"
       },
       {
         "id": 5,
-        "title": "Obras Civiles y Eléctricas",
-        "summary": "Preparación de localizaciones de perforación, vías de acceso, contrapozos y redes eléctricas de media y alta tensión.",
+        "title": "Limpieza Industrial y Achique",
+        "summary": "Vaciado y limpieza de tanques de almacenamiento, separadores, contrapozos y áreas operacionales con equipos de vacío de alta eficiencia.",
+        "benefits": "Reduce riesgos operativos en mantenimiento preventivo y paradas de planta.",
         "image": "/assets/images/services/equipo.jfif"
       },
       {
         "id": 6,
-        "title": "Uniformes y Equipos EPP (SIHO)",
-        "summary": "Confección y suministro al mayor y detal de bragas, uniformes operativos, calzado de seguridad e implementos de protección personal.",
+        "title": "Respuesta a Contingencias y Remediación",
+        "summary": "Succión y recolección rápida de fluidos ante fugas, derrames o emergencias en líneas y suelos afectados por hidrocarburos.",
+        "benefits": "Contención oportuna con experiencia operativa en campo y respuesta bajo normativa de seguridad.",
         "image": "/assets/images/services/maintenance.webp"
       }
     ]
@@ -177,5 +194,77 @@
       { "target": 380, "suffix": "+", "prefix": "", "label": "Despachos ejecutados" },
       { "target": 8, "suffix": "", "prefix": "", "label": "Cuencas cubiertas" }
     ]
+  },
+  "faq": {
+    "eyebrow": "Preguntas Frecuentes",
+    "title": "FAQ",
+    "items": [
+      {
+        "q": "¿Qué zonas geográficas cubren actualmente?",
+        "a": "Operamos con foco principal en Oriente, Guayana y la Faja Petrolífera del Orinoco, con capacidad de evaluar requerimientos en otras zonas petroleras e industriales de Venezuela."
+      },
+      {
+        "q": "¿Cuál es la capacidad de las unidades Vacuum?",
+        "a": "Cada unidad cuenta con un tanque de 160 barriles (bls), con carga por vacío y descarga por presión, ideal para crudos extrapesados, diluyentes y fluidos de pozo."
+      },
+      {
+        "q": "¿Trabajan fines de semana y días feriados?",
+        "a": "Sí. Nuestro esquema operativo contempla despachos los 7 días de la semana, con rotación de unidades y conductores adaptada a la producción de cada pozo."
+      },
+      {
+        "q": "¿Cómo se garantiza el control y la transparencia de los barriles movilizados?",
+        "a": "Cada viaje se registra con pozo de origen, fecha, conductor, unidad, barriles de crudo, barriles de diluyente y su valuación correspondiente para auditoría del cliente."
+      },
+      {
+        "q": "¿Con qué normas de seguridad cumplen los equipos y el personal?",
+        "a": "Las unidades están fabricadas bajo norma API 2219, cuentan con válvulas de alivio, doble protección de compresor, cinta reflectiva, iluminación LED y mangueras de 4\" x 6 m con conexiones camlock. El personal opera bajo normativa SIHO con EPP completo."
+      },
+      {
+        "q": "¿Cómo se calcula la tarifa del servicio?",
+        "a": "La cotización se elabora según la ubicación del pozo/macolla, distancia de recorrido, tipo de fluido, volumen estimado y duración del contrato o prueba piloto."
+      },
+      {
+        "q": "¿Pueden realizar una prueba piloto antes de un contrato a largo plazo?",
+        "a": "Sí. Ofrecemos un esquema de tres pasos: reunión técnica para revisar volúmenes y rutas, visita a la operación y ejecución de una prueba piloto con indicadores de viajes, volumen y seguridad."
+      },
+      {
+        "q": "¿Qué otros servicios ofrece LAO PETROL 13, C.A.?",
+        "a": "Aunque actualmente nuestro servicio disponible de forma inmediata es Vacuum y manejo de fluidos, nuestro objeto social nos habilita para integrar próximamente transporte pesado, procura de equipos, mantenimiento industrial, obras civiles/eléctricas y suministro de uniformes/EPP."
+      }
+    ]
+  },
+  "diferenciadores": {
+    "eyebrow": "Diferenciadores",
+    "title": "Por qué elegirnos",
+    "items": [
+      {
+        "title": "Flota Vacuum de nueva generación (2026)",
+        "desc": "Unidades de 160 bls construidas bajo norma API 2219, en acero ASTM A-36 con cabezales toriesféricos de 8 mm."
+      },
+      {
+        "title": "Potencia y rendimiento continuo",
+        "desc": "Bomba de vacío italiana Battioni Pagani FAN 420 (423 CFM, 95% de vacío máximo / 28,5\" Hg, 36 psi) accionada por motor diésel Isuzu 4BD1 de 90 HP."
+      },
+      {
+        "title": "Doble sistema de seguridad en equipo y operación",
+        "desc": "Filtro ciclón de 500 CFM + filtro secundario con flotador de acero inoxidable, válvulas automáticas de alivio contra sobrepresión e implosión y doble medidor de nivel."
+      },
+      {
+        "title": "Trazabilidad total por viaje",
+        "desc": "Reporte verificable con fecha, pozo de origen, conductor, unidad, barriles de crudo/diluyente y valuación."
+      },
+      {
+        "title": "Continuidad y seguridad SIHO",
+        "desc": "Despachos 7/7 días, personal con equipo de protección completo y ambulancia propia de respuesta en campo (si aplica a través de tu flota aliada)."
+      }
+    ],
+    "statsLabel": "Estadísticas clave de referencia operativa (Faja Petrolífera del Orinoco, jun–nov 2026)",
+    "stats": [
+      "Crudo transportado",
+      "Diluyente transportado",
+      "Viajes ejecutados en seis meses",
+      "Unidades de 160 bls (1.760 bls/ciclo) y +42% crecimiento mensual"
+    ],
+    "disclaimer": "Capacidad operativa y track record de nuestro aliado en la Faja. Estas cifras aún no han sido facturadas bajo LAO PETROL 13, C.A."
   }
 }

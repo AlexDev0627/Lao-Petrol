@@ -7,12 +7,6 @@ import Container from '@/components/ui/Container.vue'
 
 const { t } = useI18n()
 
-const highlights = [
-  { textKey: 'about.highlights.0' },
-  { textKey: 'about.highlights.1' },
-  { textKey: 'about.highlights.2' },
-]
-
 const sectionRef = ref<HTMLElement | null>(null)
 const videoWrapRef = ref<HTMLElement | null>(null)
 const videoRef = ref<HTMLVideoElement | null>(null)
@@ -118,7 +112,7 @@ onMounted(async () => {
       }
     )
 
-    // 3. DERECHA: Coreografía de texto y highlights
+    // 3. DERECHA: Coreografía de texto (historia, misión, visión)
     const textTl = gsap.timeline({
       scrollTrigger: {
         trigger: '.about-content-col',
@@ -154,7 +148,7 @@ onMounted(async () => {
         0.35
       )
       .fromTo(
-        '.about-highlight-card',
+        '.about-history, .about-mission, .about-vision',
         { x: 28, opacity: 0 },
         {
           x: 0,
@@ -183,7 +177,8 @@ onUnmounted(() => {
   <Section id="nosotros" background="surface" class="relative z-10 overflow-hidden bg-industrial-grid">
     <div ref="sectionRef">
       <Container class="py-16 lg:py-28">
-        <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+        <!-- FILA SUPERIOR: Video (izq) + Contenido narrativo (der) -->
+        <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-start">
           <!-- IZQUIERDA: Video con marco técnico y parallax -->
           <div ref="videoWrapRef" class="relative p-2.5 sm:p-3.5">
             <!-- Esquinas crosshair -->
@@ -271,7 +266,7 @@ onUnmounted(() => {
             </div>
           </div>
 
-          <!-- DERECHA: Contenido -->
+          <!-- DERECHA: Contenido narrativo -->
           <div class="about-content-col lg:pl-4">
             <!-- Eyebrow badge -->
             <div
@@ -282,7 +277,7 @@ onUnmounted(() => {
                 <span class="relative inline-flex rounded-full h-2 w-2 bg-accent" />
               </span>
               <span class="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-accent">
-                Excelencia Operativa
+                Sobre Nosotros
               </span>
             </div>
 
@@ -301,79 +296,27 @@ onUnmounted(() => {
               <div class="w-20 h-px bg-text-secondary/20" />
             </div>
 
-            <p class="about-desc text-base sm:text-lg text-text-secondary leading-relaxed mb-8 max-w-xl will-change-transform">
-              {{ t('about.description') }}
-            </p>
+            <!-- Historia -->
+            <div class="about-history mb-10 will-change-transform">
+              <h3 class="font-heading font-medium text-xl text-primary mb-3">{{ t('about.historyLabel') }}</h3>
+              <p class="text-text-secondary leading-relaxed text-base sm:text-lg">
+                {{ t('about.history') }}
+              </p>
+            </div>
 
-            <!-- Highlights con iconos SVG industriales de trazo fino -->
-            <div class="flex flex-col gap-3.5">
-              <div
-                v-for="(highlight, index) in highlights"
-                :key="highlight.textKey"
-                class="about-highlight-card group flex items-start gap-4 p-4 rounded-xl bg-white/70 backdrop-blur-sm border border-primary/10 border-l-2 border-l-transparent hover:border-accent/30 hover:border-l-accent hover:bg-white hover:shadow-md transition-all duration-300 will-change-transform"
-              >
-                <div
-                  class="w-11 h-11 rounded-lg bg-primary/5 border border-primary/10 group-hover:bg-accent/10 group-hover:border-accent/25 flex items-center justify-center text-accent flex-shrink-0 transition-all duration-300 group-hover:scale-105"
-                >
-                  <!-- 0: Shield Check (Seguridad / Certificación) -->
-                  <svg
-                    v-if="index === 0"
-                    class="w-5 h-5"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.6"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M12 2.5 4.5 5.8v5.7c0 4.9 3.2 9.4 7.5 10.5 4.3-1.1 7.5-5.6 7.5-10.5V5.8L12 2.5Z" />
-                    <path d="m9 12 2 2 4-4" />
-                  </svg>
-
-                  <!-- 1: Droplet / Fuel (Hidrocarburos / Calidad) -->
-                  <svg
-                    v-else-if="index === 1"
-                    class="w-5 h-5"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.6"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M12 2.8S5.5 10 5.5 14.5a6.5 6.5 0 0 0 13 0C18.5 10 12 2.8 12 2.8Z" />
-                    <path d="M9.5 15.2a2.8 2.8 0 0 0 2.6 2.3" />
-                  </svg>
-
-                  <!-- 2: Industrial Truck (Flota / Logística) -->
-                  <svg
-                    v-else
-                    class="w-5 h-5"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.6"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M2.5 7.5h11.5v9H2.5z" />
-                    <path d="M14 10h4.2l3.3 3.4v3.1H14z" />
-                    <circle cx="7" cy="17.5" r="2" />
-                    <circle cx="17.5" cy="17.5" r="2" />
-                  </svg>
-                </div>
-
-                <div class="flex-1 pt-0.5">
-                  <span class="block font-mono text-[10px] tracking-[0.2em] text-accent/70 mb-1">
-                    0{{ index + 1 }}
-                  </span>
-                  <p class="text-text-secondary leading-relaxed font-medium text-sm sm:text-base">
-                    {{ t(highlight.textKey) }}
-                  </p>
-                </div>
+            <!-- Misión y Visión -->
+            <div class="grid sm:grid-cols-2 gap-6 mb-10">
+              <div class="about-mission p-5 rounded-xl bg-white/50 backdrop-blur-sm border border-primary/10 will-change-transform">
+                <h4 class="font-mono text-[10px] uppercase tracking-[0.2em] text-accent mb-2">{{ t('about.missionLabel') }}</h4>
+                <p class="text-text-secondary leading-relaxed text-sm sm:text-base">
+                  {{ t('about.mission') }}
+                </p>
+              </div>
+              <div class="about-vision p-5 rounded-xl bg-white/50 backdrop-blur-sm border border-primary/10 will-change-transform">
+                <h4 class="font-mono text-[10px] uppercase tracking-[0.2em] text-accent mb-2">{{ t('about.visionLabel') }}</h4>
+                <p class="text-text-secondary leading-relaxed text-sm sm:text-base">
+                  {{ t('about.vision') }}
+                </p>
               </div>
             </div>
           </div>

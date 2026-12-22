@@ -6,7 +6,9 @@ import Services from '@/components/Services.vue'
 import CTASection from '@/components/CTASection.vue'
 import LocationSection from '@/components/LocationSection.vue'
 import SafetySection from '@/components/SafetySection.vue'
-import ParallaxDivider from '@/components/ui/parallaxDivider.vue'
+import FAQ from '@/components/FAQ.vue'
+import Diferenciadores from '@/components/Diferenciadores.vue'
+import ParallaxDivider from '@/components/ui/ParallaxDivider.vue'
 import FleetCapabilities from '@/components/ui/FleetCapabilities.vue'
 import CertificationsMarquee from '@/components/ui/CertificationsMarquee.vue'
 import WhatsAppFab from '@/components/ui/WhatsAppFab.vue'
@@ -24,6 +26,8 @@ import WhatsAppFab from '@/components/ui/WhatsAppFab.vue'
     <!-- <CertificationsMarquee /> -->
     <!-- <ParallaxDivider /> -->
     <SafetySection />
+    <FAQ />
+    <Diferenciadores />
     <WhatsAppFab trigger-selector="#inicio" />
   </div>
 </template>

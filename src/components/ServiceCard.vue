@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 interface Props {
   service: ServiceItem
@@ -7,6 +8,7 @@ interface Props {
 }
 
 const props = defineProps<Props>()
+const { t } = useI18n()
 
 const formattedNumber = computed(() => {
   const num = props.service.id || props.index + 1
@@ -19,6 +21,7 @@ export interface ServiceItem {
   id: number
   title: string
   summary: string
+  benefits: string
   image?: string
 }
 </script>
@@ -89,6 +92,14 @@ export interface ServiceItem {
       <p class="text-text-secondary leading-relaxed text-sm sm:text-base lg:text-[17px] flex-1 mb-7 max-w-2xl">
         {{ props.service.summary }}
       </p>
+
+      <!-- Beneficios -->
+      <div class="mb-7 max-w-2xl">
+        <p class="text-[12px] font-mono uppercase tracking-[0.15em] text-accent mb-2">{{ t('services.benefitsLabel') }}</p>
+        <p class="text-text-secondary leading-relaxed text-sm sm:text-base lg:text-[17px]">
+          {{ props.service.benefits }}
+        </p>
+      </div>
 
       <!-- Footer -->
       <div

@@ -196,7 +196,7 @@ onUnmounted(() => {
         <div class="overflow-hidden mb-6 pb-2">
           <h1
             id="hero-title"
-            class="hero-mask-title text-4xl sm:text-5xl lg:text-6xl xl:text-7xl text-white leading-[1.06] text-balance tracking-tight drop-shadow-xl will-change-transform"
+            class="hero-mask-title text-3xl sm:text-4xl lg:text-5xl xl:text-6xl text-white leading-[1.06] text-balance tracking-tight drop-shadow-xl will-change-transform"
           >
             {{ t('hero.headline') }}
           </h1>

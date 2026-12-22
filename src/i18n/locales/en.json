@@ -7,58 +7,75 @@
     "contact": "Contact"
   },
   "hero": {
-    "headline": "Operational Capacity and Integrated Solutions for the Energy Sector",
-    "subheadline": "Technical execution, specialized vacuum fleet, equipment procurement and industrial supply with international standards.",
-    "ctaPrimary": "Request Quote / Tender",
+    "headline": "7/7 high-capacity Vacuum service with per-barrel traceability so your production never stops.",
+    "subheadline": "160 bbl Vacuum units designed for the challenges of the Orinoco Oil Belt and industrial operations in Venezuela. SIHO safety, daily dispatch, and precise trip-by-trip control.",
+    "ctaPrimary": "Request Quote / Schedule Technical Meeting",
     "ctaSecondary": "View Services"
   },
   "about": {
-    "title": "Corporate Strength and Technical Reach",
-    "description": "Based in Caracas with national and international deployment capacity, LAO PETROL 13, C.A. provides comprehensive support to public and private operators across all phases of maintenance, logistics and industrial procurement.",
+    "title": "About Us",
+    "historyLabel": "History",
+    "history": "LAO PETROL 13, C.A. is a Venezuelan company established to provide comprehensive solutions to the oil, gas, petrochemical, and industrial sectors. With administrative headquarters in Caracas (Torre El Rosal, Chacao) and operational projection across the country's main basins, we began operations prioritizing the most critical field solution: efficient fluid handling and transport via specialized Vacuum fleet.",
+    "missionLabel": "Mission",
+    "mission": "Ensure our clients' operational continuity through safe transport, dewatering, and handling of hydrocarbons and industrial fluids, meeting the highest industrial safety standards (SIHO), per-barrel traceability, and environmental commitment.",
+    "visionLabel": "Vision",
+    "vision": "Establish ourselves as a strategic reference partner in oil services in Venezuela, progressively expanding our offering from fluid logistics to industrial maintenance, heavy transport, procurement, and related works.",
+    "experienceLabel": "Experience",
+    "experience": "Newly incorporated company (2026) backed by management and allied operational capacity with proven execution in the Orinoco Oil Belt.",
+    "experienceNote": "Backed by an operational team with proven field experience",
+    "differentiatorsLabel": "Differentiators",
     "highlights": [
-      "Compliance with SIHO standards and environmental remediation",
-      "Own fleet and rental of high/low pressure vacuum equipment",
-      "Capacity to participate in tenders and strategic alliances"
+      "SIHO safety and per-barrel traceability in every operation",
+      "160 bbl Vacuum fleet designed for the Orinoco Oil Belt",
+      "Daily 7/7 dispatch with precise trip-by-trip control",
+      "Environmental commitment and remediation in every intervention"
     ]
   },
   "services": {
-    "title": "Our Services",
-    "subtitle": "Integrated solutions for every phase of your project",
+    "title": "Services / Products",
+    "subtitle": "Current focus: Comprehensive Vacuum Unit and fluid handling service. (Pricing: By quote, based on route, distance, estimated volume, and daily frequency).",
+    "benefitsLabel": "Benefits",
     "items": [
       {
         "id": 1,
-        "title": "Industrial Engineering and Maintenance",
-        "summary": "Construction, assembly and maintenance of pipelines, gas pipelines, tanks and plants. Welding, sandblasting, corrosion control and plant shutdowns.",
-        "image": "/assets/images/services/maquinaria.jpg"
-      },
-      {
-        "id": 2,
-        "title": "Fluid Handling and Vacuum Services",
-        "summary": "Suction, transfer, transport and treatment of crude oil, produced water and sludge with tanker fleet and vacuum units. Environmental remediation and clearing.",
+        "title": "Crude Transshipment from Wells to Manifold",
+        "summary": "Collection at wellsite and delivery to manifold or flow station via routes and frequencies adjusted to each well's production rate.",
+        "benefits": "Prevents well shut-ins due to storage capacity constraints and reduces deferred production, with exact trip-by-trip recording.",
         "image": "/assets/images/services/vacuum-truck-howo-pdvsa.webp"
       },
       {
-        "id": 3,
-        "title": "Heavy Transport and Logistics",
-        "summary": "Mobilization of oversized cargo, tubulars (casing/tubing), industrial/potable water and transfer of technical personnel to field.",
+        "id": 2,
+        "title": "Diluent Transport",
+        "summary": "Supply and transport of diluent to wells and manifolds to facilitate handling and mobility of extra-heavy crude.",
+        "benefits": "Maintains proper operational viscosity and ensures continuity in extraction cycles.",
         "image": "/assets/images/services/transport.jpg"
       },
       {
+        "id": 3,
+        "title": "Well Fluids and Produced Water Handling",
+        "summary": "Suction, land transport, treatment, and final disposal of produced water, formation water, and effluents from tanks and pits.",
+        "benefits": "Environmental compliance at wellsite and prevention of overflows or unplanned shutdowns.",
+        "image": "/assets/images/services/vacuum-truck-howo-pdvsa.webp"
+      },
+      {
         "id": 4,
-        "title": "Procurement and Specialized Supplies",
-        "summary": "Supply and rental of drilling rigs, pumps, valves, SCADA systems, heavy machinery spare parts and chemical reagents.",
-        "image": "/assets/images/services/valvulas.webp"
+        "title": "Drilling & Workover Support",
+        "summary": "Continuous handling of drilling mud, completion fluids, and cuttings during drilling, completion, and well maintenance operations.",
+        "benefits": "Streamlines drilling operations and keeps the work area clear and safe.",
+        "image": "/assets/images/services/maquinaria.jpg"
       },
       {
         "id": 5,
-        "title": "Civil and Electrical Works",
-        "summary": "Drilling site preparation, access roads, well pads and medium/high voltage electrical networks.",
+        "title": "Industrial Cleaning & Dewatering",
+        "summary": "Emptying and cleaning of storage tanks, separators, sumps, and operational areas with high-efficiency vacuum equipment.",
+        "benefits": "Reduces operational risks in preventive maintenance and plant shutdowns.",
         "image": "/assets/images/services/equipo.jfif"
       },
       {
         "id": 6,
-        "title": "Uniforms and PPE Equipment (SIHO)",
-        "summary": "Manufacturing and wholesale/retail supply of coveralls, operational uniforms, safety footwear and personal protective equipment.",
+        "title": "Emergency Response & Remediation",
+        "summary": "Rapid suction and recovery of fluids from leaks, spills, or emergencies in pipelines and hydrocarbon-affected soils.",
+        "benefits": "Timely containment with field operational experience and response under safety regulations.",
         "image": "/assets/images/services/maintenance.webp"
       }
     ]
@@ -177,5 +194,77 @@
       { "target": 380, "suffix": "+", "prefix": "", "label": "Executed Dispatches" },
       { "target": 8, "suffix": "", "prefix": "", "label": "Basins Covered" }
     ]
+  },
+  "faq": {
+    "eyebrow": "Frequently Asked Questions",
+    "title": "FAQ",
+    "items": [
+      {
+        "q": "What geographic areas do you currently cover?",
+        "a": "We operate primarily in the Eastern region, Guayana, and the Orinoco Oil Belt, with the capacity to evaluate requirements in other oil and industrial zones of Venezuela."
+      },
+      {
+        "q": "What is the capacity of the Vacuum units?",
+        "a": "Each unit has a 160-barrel (bls) tank, with vacuum loading and pressure discharge, ideal for extra-heavy crude, diluents, and well fluids."
+      },
+      {
+        "q": "Do you work on weekends and holidays?",
+        "a": "Yes. Our operational scheme includes dispatch 7 days a week, with unit and driver rotation adapted to each well's production."
+      },
+      {
+        "q": "How is control and transparency of mobilized barrels guaranteed?",
+        "a": "Each trip is recorded with origin well, date, driver, unit, crude barrels, diluent barrels, and their corresponding valuation for client audit."
+      },
+      {
+        "q": "What safety standards do the equipment and personnel comply with?",
+        "a": "Units are manufactured under API 2219 standard, equipped with relief valves, dual compressor protection, reflective tape, LED lighting, and 4\" x 6 m hoses with camlock connections. Personnel operate under SIHO regulations with full PPE."
+      },
+      {
+        "q": "How is the service rate calculated?",
+        "a": "Quotes are prepared based on well/manifold location, travel distance, fluid type, estimated volume, and contract or pilot test duration."
+      },
+      {
+        "q": "Can you perform a pilot test before a long-term contract?",
+        "a": "Yes. We offer a three-step scheme: technical meeting to review volumes and routes, site visit, and execution of a pilot test with trip, volume, and safety indicators."
+      },
+      {
+        "q": "What other services does LAO PETROL 13, C.A. offer?",
+        "a": "While our immediately available service is Vacuum and fluid handling, our corporate purpose enables us to soon integrate heavy transport, equipment procurement, industrial maintenance, civil/electrical works, and uniform/PPE supply."
+      }
+    ]
+  },
+  "diferenciadores": {
+    "eyebrow": "Differentiators",
+    "title": "Why Choose Us",
+    "items": [
+      {
+        "title": "Next-Gen Vacuum Fleet (2026)",
+        "desc": "160 bbl units built to API 2219 standard, ASTM A-36 steel with 8 mm torispherical heads."
+      },
+      {
+        "title": "Power & Continuous Performance",
+        "desc": "Italian Battioni Pagani FAN 420 vacuum pump (423 CFM, 95% max vacuum / 28.5\" Hg, 36 psi) driven by Isuzu 4BD1 90 HP diesel engine."
+      },
+      {
+        "title": "Dual Safety System in Equipment & Operations",
+        "desc": "500 CFM cyclone filter + secondary filter with stainless steel float, automatic relief valves against overpressure & implosion, dual level gauge."
+      },
+      {
+        "title": "Full Trip Traceability",
+        "desc": "Verifiable report with date, origin well, driver, unit, crude/diluent barrels and valuation."
+      },
+      {
+        "title": "SIHO Continuity & Safety",
+        "desc": "7/7 dispatch, personnel with full PPE and dedicated field response ambulance (via allied fleet if applicable)."
+      }
+    ],
+    "statsLabel": "Key Operational Reference Stats (Orinoco Oil Belt, Jun–Nov 2026)",
+    "stats": [
+      "Crude transported",
+      "Diluent transported",
+      "Trips executed in six months",
+      "160 bbl units (1,760 bbl/load cycle) & +42% monthly volume growth"
+    ],
+    "disclaimer": "Operational capacity and track record of our ally in the Belt. These figures have not yet been invoiced under LAO PETROL 13, C.A."
   }
 }
